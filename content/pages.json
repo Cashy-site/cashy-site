@@ -126,8 +126,10 @@
   },
   "whitepaper": {
     "title": "Whitepaper",
-    "description": "The full Cashy whitepaper is being written.",
-    "line": "The full Cashy whitepaper is being written.",
+    "description": "Read the full Cashy whitepaper on GitBook.",
+    "line": "The full Cashy whitepaper is live on GitBook.",
+    "heading": "Now live",
+    "read": "Read the whitepaper",
     "mascot": "/art/cashy-crouching.webp",
     "baseCity": {
       "label": "Enter Base City",
