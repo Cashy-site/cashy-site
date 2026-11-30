@@ -36,8 +36,8 @@ document.getElementById('info-close').addEventListener('click', closeInfo);
 guideBtn.addEventListener('click', () => { if (guide.hidden && innerWidth < 720) closeInfo(); setGuide(guide.hidden); });
 document.getElementById('guide-close').addEventListener('click', () => setGuide(false));
 // the guide list: clicking a place moves the camera to it and opens its card
-const GUIDE_ITEMS = [['tower', 'Cashy × NVDA'], ['feel', 'Partner'], ['ipod', 'Partner'], ['pet', 'Future neighbour'], ['factory', 'Roadmap'], ['arcade', 'Roadmap'], ['bank', 'Roadmap'],
-  ['stadium', 'Leisure'], ['datacentre', 'Industrial'], ['station', 'Transport'], ['pier', 'Harbour'], ['cashy', 'Mascot']];
+const GUIDE_ITEMS = [['tower', 'Cashy × NVDA'], ['feel', 'Partner'], ['ipod', 'Partner'], ['pet', 'Future neighbour'], ['factory', 'Roadmap'], ['arcade', 'Roadmap'], ['bank', 'Coming soon'],
+  ['bar', 'Leisure'], ['stadium', 'Leisure'], ['datacentre', 'Industrial'], ['station', 'Transport'], ['pier', 'Harbour'], ['cashy', 'Mascot']];
 {
   const ul = document.getElementById('guide-list'); ul.textContent = '';
   for (const [key, kind] of GUIDE_ITEMS) {

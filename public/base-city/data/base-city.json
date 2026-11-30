@@ -51,9 +51,17 @@
   },
   {
     "id": "bank",
-    "name": "Bank",
-    "tag": "Roadmap · Month 4",
-    "text": "Holder ranks: banknote tiers based on how much and how long you hold."
+    "name": "Based Bank",
+    "tag": "Coming soon · Digital banking",
+    "text": "Base City’s own bank, built like a temple. Digital banking for citizens is coming here soon: swap CASHY for other assets and for tokenized stocks, without leaving the city.",
+    "withCashy": "CASHY is the Based Bank’s house money. Nothing is live yet, and its features will be announced on X first."
+  },
+  {
+    "id": "bar",
+    "name": "Based Bar",
+    "tag": "After hours",
+    "text": "Where Base City’s citizens relax after work and meet cool people. Neon sign, pink windows, and the door is always open.",
+    "withCashy": "Cashy’s favourite stop after Payday. Community nights and meetups start here."
   },
   {
     "id": "stadium",

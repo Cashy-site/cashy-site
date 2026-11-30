@@ -1,7 +1,7 @@
-// Landmark: Bank.
+// Landmark: Based Bank. Digital banking for citizens is coming: a lit door and a COMING SOON board out front.
 import * as THREE from 'three';
-import { signTex, put } from '../core.js';
-import { topMat, plainWhite, block, solid } from '../materials.js';
+import { canvasTex, signTex, put } from '../core.js';
+import { topMat, plainWhite, block, solid, glowSprite } from '../materials.js';
 import { addLabel, place, roof } from '../world.js';
 import { INFO } from '../data.js';
 import { SITES } from '../plan.js';
@@ -23,9 +23,27 @@ const bank = new THREE.Group();
   const tri = new THREE.Shape(); tri.moveTo(-1.85, 0); tri.lineTo(1.85, 0); tri.lineTo(0, 0.95); tri.closePath();
   const ped = new THREE.ExtrudeGeometry(tri, { depth: 3.2, bevelEnabled: false }); ped.translate(0, 0, -1.6);
   put(bank, solid(ped, [topMat, plainWhite]), 0, 0.54 + 2.4 + 0.44, 0);
-  const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.26), new THREE.MeshBasicMaterial({ map: signTex('BANK', { w: 256, h: 44, bg: '#ffffff', fg: '#0000ff', font: 'bold 34px Georgia, serif' }) }));
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.26), new THREE.MeshBasicMaterial({ map: signTex('BASED BANK', { w: 512, h: 88, bg: '#ffffff', fg: '#0000ff', font: 'bold 52px Georgia, serif' }) }));
   put(bank, sign, 0, 0.54 + 2.4 + 0.27, 1.61);
-  addLabel(bank, 'Bank', 5.6);
+  // a warm, lit doorway in the cella
+  put(bank, new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.5), new THREE.MeshBasicMaterial({ color: 0xfff6d8 })), 0, 0.54 + 0.75, 1.005);
+  put(bank, new THREE.Mesh(new THREE.PlaneGeometry(0.96, 0.1), new THREE.MeshBasicMaterial({ color: 0x0000ff })), 0, 0.54 + 1.56, 1.006);
+  const warm = glowSprite(1.8, 0.45); warm.material.color.set(0xfff0c0); put(bank, warm, 0, 0.9, 1.5);
+  // the COMING SOON board on the steps
+  const board = new THREE.Group();
+  const boardTex = canvasTex(160, 200, (g, w, h) => {
+    g.fillStyle = '#0000ff'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#ffffff'; g.lineWidth = 6; g.strokeRect(6, 6, w - 12, h - 12);
+    g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '500 17px "JetBrains Mono", "Courier New", monospace'; g.fillText('DIGITAL', w / 2, 46); g.fillText('BANKING', w / 2, 70);
+    g.fillStyle = '#a9dd8c'; g.font = 'bold 34px Arial, sans-serif'; g.fillText('SOON', w / 2, 118);
+    g.fillStyle = '#c7c7ff'; g.font = '500 13px "JetBrains Mono", "Courier New", monospace'; g.fillText('CASHY ⇄ STOCKS', w / 2, 160);
+  });
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.7), new THREE.MeshBasicMaterial({ map: boardTex, side: THREE.DoubleSide }));
+  for (const s of [1, -1]) { const f = face.clone(); f.position.set(0, 0.36, 0.1 * s); f.rotation.x = -0.28 * s; if (s < 0) f.rotation.y = Math.PI; board.add(f); }
+  board.position.set(1.35, 0.54, 2.0); board.rotation.y = -0.35;
+  bank.add(board);
+  addLabel(bank, 'Based Bank', 5.6);
 }
 place(bank, ...SITES.bank, INFO.bank, 'bank');
 roof(bank, 0, 0, 4.33, 0.05);

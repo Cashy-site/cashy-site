@@ -11,6 +11,7 @@ import { guideTower } from './buildings/guide.js';
 import { updateFactory } from './buildings/chipFactory.js';
 import { drawArcade } from './buildings/arcade.js';
 import './buildings/bank.js';
+import './buildings/bar.js';
 import './buildings/generic.js';
 import './buildings/stadium.js';
 import './buildings/petStore.js';

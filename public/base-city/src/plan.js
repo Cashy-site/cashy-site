@@ -147,6 +147,7 @@ const LOT = 4.5;
 const SITES = {
   tower: [0, 0],                                   // Downtown
   bank: [-6, -6], guide: [6, 6],
+  bar: [12, 6],                                    // Leisure, by the bay
   feel: [6, 12], ipod: [12, 12],                   // Partner Row
   arcade: [-6, 12],                                // Leisure
   factory: [12, -6],                               // Industrial
@@ -169,7 +170,7 @@ const SMALL = [[6.6, 0], [-6.6, 0], [0, 6.6], [0, -6.6]].map(([x, z]) => ({ x, z
 const AVENUE_BLOCKS = [[-12, 12], [-6, 6], [6, -6], [12, -12]];
 // lots for generic buildings: the free grid blocks, then a row outside each side of the grid
 const GENERIC = [];
-for (const [x, z] of [[-12, -12], [-6, -12], [0, -12], [6, -12], [-12, -6], [-12, 0], [12, 0], [-12, 6], [12, 6]]) GENERIC.push({ x, z, outer: false });
+for (const [x, z] of [[-12, -12], [-6, -12], [0, -12], [6, -12], [-12, -6], [-12, 0], [12, 0], [-12, 6]]) GENERIC.push({ x, z, outer: false });
 for (const v of [-12, -6, 0, 6, 12]) {
   GENERIC.push({ x: v, z: -18.5, outer: true }, { x: v, z: 18.5, outer: true }, { x: -18.5, z: v, outer: true });
   if (v >= 0) GENERIC.push(v === 12 ? { x: 18.1, z: 11.5, outer: true } : { x: 18.5, z: v, outer: true }); // the last one makes room for the harbour road
@@ -179,7 +180,7 @@ GENERIC.push({ x: -18.5, z: -18.5, outer: true });
 GENERIC.splice(GENERIC.findIndex((l) => l.x === -12 && l.z === 18.5), 1);
 // ground plates under every lot: [x, z, width, depth]
 const PLATES = [
-  ...['bank', 'guide', 'feel', 'ipod', 'arcade', 'factory'].map((k) => [SITES[k][0], SITES[k][1], LOT, LOT]),
+  ...['bank', 'bar', 'guide', 'feel', 'ipod', 'arcade', 'factory'].map((k) => [SITES[k][0], SITES[k][1], LOT, LOT]),
   ...Object.values(RESERVED),
   ...SMALL.map((l) => [l.x, l.z, l.size, l.size]),
   ...GENERIC.map((l) => [l.x, l.z, LOT, LOT]),
