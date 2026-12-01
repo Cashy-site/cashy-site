@@ -4,5 +4,5 @@
   { "label": "Printer", "href": "/printer" },
   { "label": "Arcade", "href": "/arcade" },
   { "label": "Roadmap", "href": "/roadmap" },
-  { "label": "Whitepaper", "href": "/whitepaper" }
+  { "label": "Whitepaper", "href": "https://cashybase.gitbook.io/whitepaper/" }
 ]
