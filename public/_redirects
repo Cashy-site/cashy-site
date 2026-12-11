@@ -1,0 +1,8 @@
+# Based City moved from /base-city/ to /based-city/. Old links keep working (permanent redirect).
+# Specific rules first: Cloudflare Pages uses the first rule that matches.
+/based-city/based-bank   https://bank.cashy.world  302
+/based-city/based-bank/  https://bank.cashy.world  302
+/base-city/based-bank    https://bank.cashy.world  302
+/base-city/based-bank/   https://bank.cashy.world  302
+/base-city               /based-city/              301
+/base-city/*             /based-city/:splat        301

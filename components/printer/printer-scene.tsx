@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { Chip, Note } from "@/components/home/hero-cashy";
 import { asset, cn } from "@/lib/utils";
 
-// The NVDA Tower from Base City, redrawn flat: four stepped blocks with Cashy-green glow bands,
+// The NVDA Tower from Based City, redrawn flat: four stepped blocks with Cashy-green glow bands,
 // a white strip and a vertical NVDA sign, crowned with a chip whose core glows.
 const GREEN = "#a9dd8c";
 const NAVY = "#0a1040";
@@ -12,7 +12,7 @@ const PALE = "#c7c7ff";
 const CX = 210;
 const GROUND = 480;
 
-// [width, height] of each block from the bottom up (Base City's proportions: 3.2, 2.8, 2.4, 2.0 wide).
+// [width, height] of each block from the bottom up (Based City's proportions: 3.2, 2.8, 2.4, 2.0 wide).
 const BLOCKS: [number, number][] = [
   [83, 108],
   [73, 90],

@@ -12,8 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Third-party three.js copied as-is for the standalone Base City page.
-    "public/base-city/vendor/**",
+    // Third-party three.js copied as-is for the standalone Based City page.
+    "public/based-city/vendor/**",
   ]),
 ]);
 

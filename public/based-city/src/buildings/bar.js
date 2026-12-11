@@ -1,5 +1,5 @@
 // Landmark: Based Bar. A low after-hours bar in plum and neon pink: a wide sign board, two glowing pink windows,
-// an open door with a lit frame and a small OPEN sign. Where Base City's citizens unwind.
+// an open door with a lit frame and a small OPEN sign. Where Based City's citizens unwind.
 import * as THREE from 'three';
 import { canvasTex, put, tickers } from '../core.js';
 import { solid, glowSprite } from '../materials.js';
@@ -21,7 +21,7 @@ function box(w, h, d, mat) {
   m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g), edgePink));
   return m;
 }
-// the sign board: BASED BAR over BASE CITY / AFTER HOURS
+// the sign board: BASED BAR over BASED CITY / AFTER HOURS
 const signMat = new THREE.MeshBasicMaterial({
   map: canvasTex(512, 128, (g, w, h) => {
     g.fillStyle = '#1b1442'; g.fillRect(0, 0, w, h);
@@ -31,7 +31,7 @@ const signMat = new THREE.MeshBasicMaterial({
     g.shadowColor = '#ff8fd6'; g.shadowBlur = 14;
     g.fillStyle = '#ffd6f5'; g.font = 'bold 62px Arial, sans-serif'; g.fillText('BASED  BAR', w / 2, 52);
     g.shadowBlur = 0;
-    g.fillStyle = '#e6e6ff'; g.font = '500 20px "JetBrains Mono", "Courier New", monospace'; g.fillText('BASE CITY  /  AFTER HOURS', w / 2, 100);
+    g.fillStyle = '#e6e6ff'; g.font = '500 20px "JetBrains Mono", "Courier New", monospace'; g.fillText('BASED CITY  /  AFTER HOURS', w / 2, 100);
   }),
 });
 // a pink window with dark mullions: 4 x 2 panes

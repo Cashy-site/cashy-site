@@ -173,7 +173,7 @@ function addLabel(obj, text, y, { cls = '', icon = '', dot = false, near = true,
   const lab = new CSS2DObject(el);
   lab.position.set(0, y, 0);
   obj.add(lab);
-  el.addEventListener('click', (e) => { e.stopPropagation(); hooks.select(obj); });
+  el.addEventListener('click', (e) => { e.stopPropagation(); hooks.select(obj, true); });
   if (prio === undefined) prio = cls.includes('plot') ? 0 : cls.includes('hero') ? 3 : near ? 1 : 2;
   labels.push({ lab, el, owner: obj, near, prio, w: 0, h: 0 });
   labels.sort((a, b) => b.prio - a.prio);

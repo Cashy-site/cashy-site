@@ -3,14 +3,14 @@
     "id": "tower",
     "name": "NVDA Tower",
     "tag": "Cashy × NVDA",
-    "text": "The tallest building in Base City, crowned with a giant chip. On every Payday it throws NVDA stock certificates over the streets.",
+    "text": "The tallest building in Based City, crowned with a giant chip. On every Payday it throws NVDA stock certificates over the streets.",
     "withCashy": "Cashy’s pool is paired with NVDAc, Coinbase’s tokenized Nvidia stock. 2.14% of every Cashy trade goes to holders, paid in NVDA."
   },
   {
     "id": "feel",
     "name": "Feel.cash Exchange",
     "tag": "Launchpad partner",
-    "text": "The trading floor of Base City, wrapped in a live ticker band, with twin towers for every stock and the coin paired with it. Where stocks meet internet culture.",
+    "text": "The trading floor of Based City, wrapped in a live ticker band, with twin towers for every stock and the coin paired with it. Where stocks meet internet culture.",
     "withCashy": "Cashy launches on Feel.cash, paired with NVDAc. Every Cashy trade runs through Feel.cash, and 2.14% of every Cashy trade goes to holders, paid in NVDA.",
     "link": "https://feel.cash",
     "linkLabel": "Visit feel.cash"
@@ -28,13 +28,13 @@
     "id": "guide",
     "name": "City Guide tower",
     "tag": "Information",
-    "text": "The lookout over Base City. Open the guide for the list of places, the partners and how to get around."
+    "text": "The lookout over Based City. Open the guide for the list of places, the partners and how to get around."
   },
   {
     "id": "cashy",
     "name": "Cashy",
     "tag": "The Base Note · 8453",
-    "text": "Base City’s own money. He walks the streets and hops across the rooftops. Cash in. NVDA out."
+    "text": "Based City’s own money. He walks the streets and hops across the rooftops. Cash in. NVDA out."
   },
   {
     "id": "factory",
@@ -52,15 +52,18 @@
   {
     "id": "bank",
     "name": "Based Bank",
-    "tag": "Coming soon · Digital banking",
-    "text": "Base City’s own bank, built like a temple. Digital banking for citizens is coming here soon: swap CASHY for other assets and for tokenized stocks, without leaving the city.",
-    "withCashy": "CASHY is the Based Bank’s house money. Nothing is live yet, and its features will be announced on X first."
+    "tag": "Now open · Preview",
+    "text": "Based City’s own bank, built like a temple. Turn forgotten dust on Base into $CASHY: Based Bank finds the small balances in your wallet, filters out unsafe tokens and shows what they would convert into. Preview mode for now: quotes only, nothing is sent.",
+    "withCashy": "Based Bank is Cashy’s own interface, at bank.cashy.world. You sign every step in your own wallet; CASHY lives on Feel.cash.",
+    "link": "https://bank.cashy.world",
+    "linkLabel": "Open Based Bank",
+    "openOnClick": true
   },
   {
     "id": "bar",
     "name": "Based Bar",
     "tag": "After hours",
-    "text": "Where Base City’s citizens relax after work and meet cool people. Neon sign, pink windows, and the door is always open.",
+    "text": "Where Based City’s citizens relax after work and meet cool people. Neon sign, pink windows, and the door is always open.",
     "withCashy": "Cashy’s favourite stop after Payday. Community nights and meetups start here."
   },
   {

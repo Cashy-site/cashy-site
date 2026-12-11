@@ -15,7 +15,9 @@ function closeInfo() {
 }
 function setGuide(on) { guide.hidden = !on; guideBtn.setAttribute('aria-expanded', String(on)); }
 // Open a place's card. Every field of its text is optional: no link means no button.
-function select(g) {
+// fromCity: the visitor clicked the building or its label in the 3D view (not the guide list).
+// A place with "openOnClick" then also opens its https link in a new tab (the Based Bank).
+function select(g, fromCity = false) {
   if (g === guideTower) { closeInfo(); setGuide(true); flyTo(g); return; }
   if (innerWidth < 720) setGuide(false);
   const d = g.userData.info || {};
@@ -31,20 +33,24 @@ function select(g) {
   document.getElementById('info-actions').hidden = !d.link && !d.play;
   info.hidden = false;
   for (const l of labels) l.el.classList.toggle('is-active', l.owner === g);
+  if (fromCity && d.openOnClick && /^https:\/\//.test(d.link || '')) window.open(d.link, '_blank', 'noopener');
 }
 document.getElementById('info-close').addEventListener('click', closeInfo);
 guideBtn.addEventListener('click', () => { if (guide.hidden && innerWidth < 720) closeInfo(); setGuide(guide.hidden); });
 document.getElementById('guide-close').addEventListener('click', () => setGuide(false));
 // the guide list: clicking a place moves the camera to it and opens its card
-const GUIDE_ITEMS = [['tower', 'Cashy × NVDA'], ['feel', 'Partner'], ['ipod', 'Partner'], ['pet', 'Future neighbour'], ['factory', 'Roadmap'], ['arcade', 'Roadmap'], ['bank', 'Coming soon'],
+// [key, kind, optional one-line description]
+const GUIDE_ITEMS = [['tower', 'Cashy × NVDA'], ['feel', 'Partner'], ['ipod', 'Partner'], ['pet', 'Future neighbour'], ['factory', 'Roadmap'], ['arcade', 'Roadmap'],
+  ['bank', 'Now open · Preview', 'Turn forgotten dust on Base into $CASHY.'],
   ['bar', 'Leisure'], ['stadium', 'Leisure'], ['datacentre', 'Industrial'], ['station', 'Transport'], ['pier', 'Harbour'], ['cashy', 'Mascot']];
 {
   const ul = document.getElementById('guide-list'); ul.textContent = '';
-  for (const [key, kind] of GUIDE_ITEMS) {
+  for (const [key, kind, desc] of GUIDE_ITEMS) {
     const g = BY_KEY[key]; if (!g) continue;
     const li = document.createElement('li'), b = document.createElement('button'), s = document.createElement('span');
     b.type = 'button'; b.textContent = (g.userData.info || {}).name || key; s.textContent = kind;
     b.appendChild(s);
+    if (desc) { const sm = document.createElement('small'); sm.textContent = desc; b.appendChild(sm); b.classList.add('has-desc'); }
     b.addEventListener('click', () => { select(g); if (g === cashy) setFollow(true); else flyTo(g); });
     li.appendChild(b); ul.appendChild(li);
   }
@@ -108,7 +114,7 @@ renderer.domElement.addEventListener('pointerup', (e) => {
   for (const h of hits) {
     let o = h.object;
     while (o && !o.userData.info) o = o.parent;
-    if (o) { select(o); return; }
+    if (o) { select(o, true); return; }
   }
   closeInfo();
 });

@@ -1,6 +1,6 @@
 [
   { "label": "Home", "href": "/" },
-  { "label": "Base City", "href": "/base-city/", "standalone": true },
+  { "label": "Based City", "href": "/based-city/", "standalone": true },
   { "label": "Printer", "href": "/printer" },
   { "label": "Arcade", "href": "/arcade" },
   { "label": "Roadmap", "href": "/roadmap" },

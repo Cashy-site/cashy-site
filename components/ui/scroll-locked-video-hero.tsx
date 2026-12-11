@@ -19,7 +19,7 @@ export interface MetroHeroProps {
   title?: string
   scrollHint?: string
   tagline?: string
-  /** Optional link in the hero, e.g. into Base City. */
+  /** Optional link in the hero, e.g. into Based City. */
   enterHref?: string
   enterLabel?: string
   /** Total input distance (px) needed to scrub the full video. Tune to taste. */
@@ -475,7 +475,7 @@ export default function MetroHero({
         </svg>
       </div>
 
-      {/* Buy now, straight above Enter Base City. The wrapper centres it, so the button's own hover lift can't push it off-centre. */}
+      {/* Buy now, straight above Enter Based City. The wrapper centres it, so the button's own hover lift can't push it off-centre. */}
       <div className="absolute left-1/2 -translate-x-1/2" style={{ bottom: "calc(clamp(24px, 6vh, 48px) + 64px + 56px)" }}>
         <BuyButton label={site.buyNowLabel} className="h-12 px-8 text-base" />
       </div>
