@@ -12,7 +12,7 @@ Copy lives in `content/*.json`, not in components. Edit those files to change te
 
 ## Based City
 
-**The old sync from the Base City repo must stay off.** It used to copy its files into `public/base-city/` on every push (with a `CASHY_SITE_TOKEN` secret kept in that repo). The city now lives in `public/based-city/` and is edited here; turning that sync back on would bring back the old folder and texts.
+**The old sync from the Base City repo must stay off** (details and what was checked: [docs/based-city.md](docs/based-city.md)). It used to copy its files into `public/base-city/` on every push (with a `CASHY_SITE_TOKEN` secret kept in that repo). The city now lives in `public/based-city/` and is edited here; turning that sync back on would bring back the old folder and texts.
 
 Based City is a standalone, full-screen 3D page: `public/based-city/index.html` with its code in `public/based-city/src/` (three.js ES modules, no build step). It is served as-is at `/based-city/`, with no site header or footer, and its "← Exit city" link goes back home. Links into it are plain links (the nav item has `"standalone": true`), because it is not part of the app.
 
