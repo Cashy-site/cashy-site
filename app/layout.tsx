@@ -23,6 +23,15 @@ const signFont = localFont({ src: "./fonts/sign-subset.woff2", variable: "--font
 export const metadata: Metadata = {
   title: { default: `${site.name} ${site.ticker}`, template: `%s · ${site.name}` },
   description: site.description,
+  // Same icon set as bank.cashy.world. The 16/32 px favicons are pixel-drawn so the face stays readable in a tab.
+  icons: {
+    icon: [
+      { url: asset("/favicon.ico"), sizes: "32x32" },
+      { url: asset("/favicon.svg"), type: "image/svg+xml" },
+    ],
+    apple: asset("/apple-touch-icon.png"),
+  },
+  manifest: asset("/site.webmanifest"),
 };
 
 export const viewport: Viewport = {
