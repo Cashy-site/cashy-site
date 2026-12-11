@@ -25,7 +25,7 @@ export default function WhitepaperPage() {
           <a href={whitepaperUrl} target="_blank" rel="noopener noreferrer" className="btn-primary h-12 px-6 text-lg">
             {read}
           </a>
-          {/* Base City is its own full-screen page, so a plain link rather than the in-app router. */}
+          {/* Based City is its own full-screen page, so a plain link rather than the in-app router. */}
           <a href={asset(baseCity.href)} className={pill}>
             {baseCity.label}
           </a>

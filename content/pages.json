@@ -121,8 +121,8 @@
   },
   "roadmap": {
     "title": "Roadmap",
-    "description": "Base City's metro: where Cashy is going, stop by stop.",
-    "line": "Base City's metro: where Cashy is going, stop by stop."
+    "description": "Based City's metro: where Cashy is going, stop by stop.",
+    "line": "Based City's metro: where Cashy is going, stop by stop."
   },
   "whitepaper": {
     "title": "Whitepaper",
@@ -132,8 +132,8 @@
     "read": "Read the whitepaper",
     "mascot": "/art/cashy-crouching.webp",
     "baseCity": {
-      "label": "Enter Base City",
-      "href": "/base-city/"
+      "label": "Enter Based City",
+      "href": "/based-city/"
     },
     "roadmap": {
       "label": "See the Roadmap",

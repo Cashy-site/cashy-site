@@ -7,8 +7,8 @@
     "tagline": "Cash in. NVDA out.",
     "scrollHint": "SCROLL",
     "enter": {
-      "label": "Enter Base City",
-      "href": "/base-city/"
+      "label": "Enter Based City",
+      "href": "/based-city/"
     }
   },
   "about": {
@@ -17,7 +17,7 @@
       "One very quiet city."
     ],
     "story": [
-      "Base City went quiet. The builders moved on, the streets emptied, and the lights in the towers went out one by one.",
+      "Based City went quiet. The builders moved on, the streets emptied, and the lights in the towers went out one by one.",
       "Then a single banknote walked in. Cashy, the Base Note, denomination 8453: the chain ID of Base itself. He isn’t here to be spent. He’s here to rebuild."
     ],
     "pill": "denomination 8453",
@@ -41,7 +41,7 @@
         },
         {
           "title": "Built on chips",
-          "text": "Base City’s games, the arcade and every AI idea run on chips. The Chip Factory is where Cashy makes them."
+          "text": "Based City’s games, the arcade and every AI idea run on chips. The Chip Factory is where Cashy makes them."
         }
       ],
       "note": "Paired with NVDAc on Feel.cash. Not affiliated with Nvidia."
@@ -54,7 +54,7 @@
   },
   "hype": {
     "eyebrow": "The Base Note · 8453",
-    "title": "Base City is waking up",
+    "title": "Based City is waking up",
     "lede": "Cashy moved in to switch the lights back on. Every trade on Feel.cash keeps the city running, and the fees are shared with holders in NVDA stock.",
     "points": [
       {

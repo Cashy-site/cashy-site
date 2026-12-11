@@ -14,7 +14,7 @@ try {
   renderer = new THREE.WebGLRenderer({ antialias: true });
 } catch (e) {
   document.getElementById('intro').hidden = true;
-  host.innerHTML = '<div class="fallback">Base City needs WebGL. Open this page in a recent browser on a device with graphics enabled.</div>';
+  host.innerHTML = '<div class="fallback">Based City needs WebGL. Open this page in a recent browser on a device with graphics enabled.</div>';
   throw e;
 }
 // phones and tablets render at most 1.5 device pixels per CSS pixel; that keeps the frame rate up

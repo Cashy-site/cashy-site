@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Base City · Cashy</title>
-<meta name="description" content="Base City: the 3D city Cashy is rebuilding on Base. Cash in. NVDA out.">
+<title>Based City · Cashy</title>
+<meta name="description" content="Based City: the 3D city Cashy is rebuilding on Base. Cash in. NVDA out.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -127,6 +127,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--white); outline
   background: var(--soft); color: var(--blue); border: 0; border-radius: 8px; padding: 10px 12px; cursor: pointer; font: 500 14px/1.2 var(--font-ui);
 }
 .guide li button span { font: 500 10px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.guide li button.has-desc { flex-wrap: wrap; }
+.guide li button small { flex-basis: 100%; margin-top: 4px; font: 400 12px/1.35 var(--font-ui); color: var(--ink); opacity: .8; text-align: left; }
 .guide li button:disabled { opacity: .45; cursor: default; }
 .guide .keys { font: 400 12px/1.7 var(--font-mono); color: var(--ink); }
 .guide .note { font-size: 12px; line-height: 1.5; color: var(--ink); border-top: 1px solid var(--soft); padding-top: 10px; }
@@ -180,12 +182,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--white); outline
 <body>
 
 
-<div id="scene" aria-label="Interactive 3D model of Base City" role="img"></div>
+<div id="scene" aria-label="Interactive 3D model of Based City" role="img"></div>
 
 <header class="top">
   <div class="wordmark">
     <span class="eyebrow">$CASHY presents</span>
-    <h1>Base City</h1>
+    <h1>Based City</h1>
     <a class="exit" href="../">← Exit city</a>
   </div>
   <div class="meter" aria-live="polite">
@@ -224,8 +226,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--white); outline
     <span class="pill">City Guide</span>
     <button class="close" id="guide-close" type="button" aria-label="Close">×</button>
   </div>
-  <h2>Welcome to Base City</h2>
-  <p>Base City went quiet. Cashy, the Base Note 8453, is rebuilding it block by block. Every Base project that joins gets its own building, and its characters move into the streets.</p>
+  <h2>Welcome to Based City</h2>
+  <p>Based City went quiet. Cashy, the Base Note 8453, is rebuilding it block by block. Every Base project that joins gets its own building, and its characters move into the streets.</p>
   <h3>Places</h3>
   <ul id="guide-list"></ul>
   <h3>Getting around</h3>
@@ -241,8 +243,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--white); outline
 <div class="intro" id="intro">
   <div class="intro-inner">
     <span class="intro-eyebrow">$CASHY invites you to enter</span>
-    <div class="intro-title" aria-label="Base City">
-      <span class="word" aria-hidden="true"><span>B</span><span>a</span><span>s</span><span>e</span></span>
+    <div class="intro-title" aria-label="Based City">
+      <span class="word" aria-hidden="true"><span>B</span><span>a</span><span>s</span><span>e</span><span>d</span></span>
       <span class="word" aria-hidden="true"><span>C</span><span>i</span><span>t</span><span>y</span></span>
     </div>
     <div class="intro-bar"><i></i></div>

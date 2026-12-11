@@ -31,7 +31,7 @@ function statusOf(stop: Stop): Status {
   return (stop.status in STATUS ? stop.status : "next") as Status;
 }
 
-/** The stop marker: a circle, or a rounded square when the stop unlocks a Base City building. */
+/** The stop marker: a circle, or a rounded square when the stop unlocks a Based City building. */
 function Marker({ stop, colour }: { stop: Stop; colour: string }) {
   const status = statusOf(stop);
   const filled = status === "done" || status === "in-progress";
@@ -116,7 +116,7 @@ export function MetroMap({ lines }: { lines: Line[] }) {
         ))}
         <li className="flex items-center gap-2.5">
           <Marker stop={{ text: "", detail: "", status: "next", unlocks: "x" }} colour={COLOURS.blue} />
-          Unlocks a Base City building
+          Unlocks a Based City building
         </li>
       </ul>
 
@@ -280,11 +280,11 @@ export function MetroMap({ lines }: { lines: Line[] }) {
           {pickedStop.unlocks && (
             <div className="mt-5 rounded-xl border border-blue/40 p-4">
               <p className="text-paper">
-                Unlocks in Base City: <strong>{pickedStop.unlocks}</strong>
+                Unlocks in Based City: <strong>{pickedStop.unlocks}</strong>
               </p>
-              {/* Base City is its own full-screen page, so a plain link rather than the in-app router. */}
-              <a href={asset("/base-city/")} className="text-link mt-2 inline-block text-sm font-semibold">
-                Enter Base City
+              {/* Based City is its own full-screen page, so a plain link rather than the in-app router. */}
+              <a href={asset("/based-city/")} className="text-link mt-2 inline-block text-sm font-semibold">
+                Enter Based City
               </a>
             </div>
           )}

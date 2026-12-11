@@ -24,7 +24,7 @@ const DECK = RAIL_Y + 0.12, PZ = -1.02, LEN = 4.4;
   for (const x of [-1.9, -0.65, 0.65, 1.9]) put(station, new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.5, 6), plainWhite), x, DECK + 0.75, PZ - 0.5);
   put(station, solid(new THREE.BoxGeometry(LEN + 0.3, 0.09, 1.5), plainWhite), 0, DECK + 1.54, PZ);
   put(station, new THREE.Mesh(new THREE.BoxGeometry(LEN, 0.04, 0.12), lightMat), 0, DECK + 1.47, PZ + 0.2);
-  const board = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.36), new THREE.MeshBasicMaterial({ map: signTex('BASE CITY STATION', { w: 420, h: 58, font: 'bold 34px Arial, sans-serif' }) }));
+  const board = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.36), new THREE.MeshBasicMaterial({ map: signTex('BASED CITY STATION', { w: 440, h: 58, font: 'bold 32px Arial, sans-serif' }) }));
   put(station, board, 0, DECK + 1.82, PZ + 0.74);
   put(station, new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.44, 0.05), plainWhite), 0, DECK + 1.82, PZ + 0.71);
   // a bench and two waiting bots
