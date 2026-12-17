@@ -16,10 +16,10 @@
 The first matching rule wins, so the specific bank rules come first. Keep the 301s so links shared before the rename keep working. Checked live after #18: every rule returned the code above.
 
 ## How the city links to the bank
-- `data/base-city.json`, entry `bank`: tag "Now open · Preview", a `link` to https://bank.cashy.world with `linkLabel` "Open Based Bank", and `"openOnClick": true`. Clicking the building or its label in the 3D view opens the bank in a new tab. The guide list only opens the card.
-- `src/buildings/bank.js`: the NOW OPEN · PREVIEW board.
-- `src/ui.js`, `GUIDE_ITEMS`: `['bank', 'Now open · Preview', 'Turn forgotten dust on Base into $CASHY.']`.
-- If the bank closes or leaves preview, update all three, plus the bank's own `BASED_BANK_LIVE` / `QUOTE_ONLY` in cashy-bank.
+- `data/base-city.json`, entry `bank`: tag "Now open", a `link` to https://bank.cashy.world with `linkLabel` "Open Based Bank", and `"openOnClick": true`. Clicking the building or its label in the 3D view opens the bank in a new tab. The guide list only opens the card.
+- `src/buildings/bank.js`: the NOW OPEN board.
+- `src/ui.js`, `GUIDE_ITEMS`: `['bank', 'Now open', 'Turn forgotten dust on Base into $CASHY.']`.
+- If the bank closes or goes back to quote-only for long, update all three, plus the bank's own `BASED_BANK_LIVE` / `QUOTE_ONLY` in cashy-bank.
 
 ## ⚠️ The old Base City sync must stay off
 The city used to be built in a separate repo and copied in here. **Edit it here now.** If that sync runs again, it recreates `public/base-city/` with the old texts.

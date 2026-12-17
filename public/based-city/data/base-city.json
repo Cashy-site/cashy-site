@@ -52,8 +52,8 @@
   {
     "id": "bank",
     "name": "Based Bank",
-    "tag": "Now open · Preview",
-    "text": "Based City’s own bank, built like a temple. Turn forgotten dust on Base into $CASHY: Based Bank finds the small balances in your wallet, filters out unsafe tokens and shows what they would convert into. Preview mode for now: quotes only, nothing is sent.",
+    "tag": "Now open",
+    "text": "Based City’s own bank, built like a temple. Turn forgotten dust on Base into $CASHY: Based Bank finds the small balances in your wallet, filters out unsafe tokens and swaps the rest straight to CASHY. New service: start with small amounts.",
     "withCashy": "Based Bank is Cashy’s own interface, at bank.cashy.world. You sign every step in your own wallet; CASHY lives on Feel.cash.",
     "link": "https://bank.cashy.world",
     "linkLabel": "Open Based Bank",
