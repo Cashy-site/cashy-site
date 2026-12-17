@@ -1,4 +1,4 @@
-// Landmark: Based Bank. Open in preview at bank.cashy.world: a lit door and a NOW OPEN · PREVIEW board out front.
+// Landmark: Based Bank. Open at bank.cashy.world: a lit door and a NOW OPEN board out front.
 // Clicking the building opens the bank in a new tab ("openOnClick" in data/base-city.json).
 import * as THREE from 'three';
 import { canvasTex, signTex, put } from '../core.js';
@@ -30,15 +30,14 @@ const bank = new THREE.Group();
   put(bank, new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.5), new THREE.MeshBasicMaterial({ color: 0xfff6d8 })), 0, 0.54 + 0.75, 1.005);
   put(bank, new THREE.Mesh(new THREE.PlaneGeometry(0.96, 0.1), new THREE.MeshBasicMaterial({ color: 0x0000ff })), 0, 0.54 + 1.56, 1.006);
   const warm = glowSprite(1.8, 0.45); warm.material.color.set(0xfff0c0); put(bank, warm, 0, 0.9, 1.5);
-  // the NOW OPEN · PREVIEW board on the steps
+  // the NOW OPEN board on the steps
   const board = new THREE.Group();
   const boardTex = canvasTex(160, 200, (g, w, h) => {
     g.fillStyle = '#0000ff'; g.fillRect(0, 0, w, h);
     g.strokeStyle = '#ffffff'; g.lineWidth = 6; g.strokeRect(6, 6, w - 12, h - 12);
     g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.font = 'bold 34px Arial, sans-serif'; g.fillText('NOW', w / 2, 44); g.fillText('OPEN', w / 2, 80);
-    g.fillStyle = '#c7c7ff'; g.font = 'bold 22px Arial, sans-serif'; g.fillText('·', w / 2, 106);
-    g.fillStyle = '#a9dd8c'; g.font = 'bold 26px Arial, sans-serif'; g.fillText('PREVIEW', w / 2, 132);
+    g.font = 'bold 42px Arial, sans-serif'; g.fillText('NOW', w / 2, 60);
+    g.fillStyle = '#a9dd8c'; g.fillText('OPEN', w / 2, 110);
     g.fillStyle = '#c7c7ff'; g.font = '500 13px "JetBrains Mono", "Courier New", monospace'; g.fillText('DUST → $CASHY', w / 2, 168);
   });
   const face = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.7), new THREE.MeshBasicMaterial({ map: boardTex, side: THREE.DoubleSide }));

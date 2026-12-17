@@ -41,7 +41,7 @@ document.getElementById('guide-close').addEventListener('click', () => setGuide(
 // the guide list: clicking a place moves the camera to it and opens its card
 // [key, kind, optional one-line description]
 const GUIDE_ITEMS = [['tower', 'Cashy × NVDA'], ['feel', 'Partner'], ['ipod', 'Partner'], ['pet', 'Future neighbour'], ['factory', 'Roadmap'], ['arcade', 'Roadmap'],
-  ['bank', 'Now open · Preview', 'Turn forgotten dust on Base into $CASHY.'],
+  ['bank', 'Now open', 'Turn forgotten dust on Base into $CASHY.'],
   ['bar', 'Leisure'], ['stadium', 'Leisure'], ['datacentre', 'Industrial'], ['station', 'Transport'], ['pier', 'Harbour'], ['cashy', 'Mascot']];
 {
   const ul = document.getElementById('guide-list'); ul.textContent = '';
