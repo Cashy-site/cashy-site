@@ -1,13 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { isActive, NavLink, type NavItem } from "@/components/nav-link";
 import { useEffect, useRef, useState } from "react";
 import { BuyButton } from "@/components/ui/buy-button";
 import { Wordmark } from "@/components/ui/wordmark";
 import nav from "@/content/nav.json";
-import { setMenuOpen } from "@/lib/scroll-state";
+import { asset } from "@/lib/utils";
 
 const items: NavItem[] = nav;
 
@@ -24,7 +23,6 @@ export function SiteHeader() {
     const root = document.documentElement;
     const previousOverflow = root.style.overflow;
 
-    setMenuOpen(true);
     root.style.overflow = "hidden";
     page.forEach((el) => el?.setAttribute("inert", ""));
     firstLinkRef.current?.focus();
@@ -35,7 +33,6 @@ export function SiteHeader() {
     window.addEventListener("keydown", onKeyDown);
 
     return () => {
-      setMenuOpen(false);
       root.style.overflow = previousOverflow;
       page.forEach((el) => el?.removeAttribute("inert"));
       window.removeEventListener("keydown", onKeyDown);
@@ -50,9 +47,10 @@ export function SiteHeader() {
         className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-ink/85 to-transparent"
       />
       <div className="relative z-10 mx-auto flex h-16 max-w-[1500px] items-center justify-between gap-3 px-4 pt-[env(safe-area-inset-top)] md:h-20 md:px-8">
-        <Link href="/" aria-label="Cashy, home" className="rounded-md" onClick={() => setOpen(false)}>
+        {/* The home page is a standalone file (public/index.html), so a plain link rather than the in-app router. */}
+        <a href={asset("/")} aria-label="Cashy, home" className="rounded-md">
           <Wordmark className="text-2xl md:text-3xl" />
-        </Link>
+        </a>
 
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-1">

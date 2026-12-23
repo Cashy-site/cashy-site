@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Based City · Cashy</title>
-<meta name="description" content="Based City: the 3D city Cashy is rebuilding on Base. Cash in. NVDA out.">
+<meta name="description" content="Based City: the 3D city Cashy is rebuilding on Base. Cash in. $NVDA out.">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -98,6 +98,10 @@ h1 { margin: 0; font-size: 34px; font-weight: 600; letter-spacing: -0.04em; line
 }
 .btn:active { transform: scale(.97); }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+
+/* Shown inside the window on the home page: no interface until the visitor arrives */
+.top, .dock, .labels { transition: opacity .5s ease; }
+.in-window .top, .in-window .dock, .in-window .labels, .in-window .toast, .in-window .card { opacity: 0 !important; pointer-events: none; }
 
 /* Cards */
 .card {
@@ -195,9 +199,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--white); outline
     <a class="exit" href="../">← Exit city</a>
   </div>
   <div class="meter" aria-live="polite">
-    <span class="eyebrow">NVDA printed to holders</span>
-    <span class="value" id="nvda">0.0000</span>
-    <span class="sub" id="paydays">0 Paydays · demo data</span>
+    <span class="eyebrow">Paid to holders in $NVDA</span>
+    <span class="value" id="paid">$728</span>
+    <span class="sub" id="paid-date">as of 23 December 2026</span>
   </div>
 </header>
 
@@ -216,7 +220,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--white); outline
   <h2 id="info-name">Name</h2>
   <p id="info-text">Text</p>
   <div id="info-with-wrap">
-    <h3>With Cashy <span class="chip">Draft</span></h3>
+    <h3>With Cashy</h3>
     <p id="info-with" style="margin-top:8px"></p>
   </div>
   <div class="actions" id="info-actions">
@@ -239,7 +243,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--white); outline
   <div class="actions">
     <button class="go" id="replay" type="button">Replay the entrance</button>
   </div>
-  <p class="note">Cashy is a meme coin. Fees are shared with holders in NVDA stock; this is not a promised return. Not affiliated with Nvidia, Coinbase, Base, Feel.cash or IPOD.</p>
+  <p class="note">Cashy is a meme coin. Fees are shared with holders in $NVDA stock; this is not a promised return. Not affiliated with Nvidia, Coinbase, Base, Feel.cash or IPOD.</p>
 </aside>
 
 <div class="toast" id="toast" role="status"></div>

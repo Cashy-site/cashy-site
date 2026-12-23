@@ -34,15 +34,6 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-stopped {
-  overflow: clip;
-}
-
 ::selection {
   background: var(--color-blue);
   color: var(--color-paper);

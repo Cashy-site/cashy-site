@@ -56,9 +56,9 @@ export default function ArcadePage() {
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
             <BuyButton className="h-12 px-6 text-lg" />
             <FollowLink className="h-12 px-6 text-lg" />
-            <Link href="/" className="text-link text-lg">
+            <a href={asset("/")} className="text-link text-lg">
               Back to the city
-            </Link>
+            </a>
           </div>
         </div>
 

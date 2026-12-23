@@ -35,12 +35,21 @@ function select(g, fromCity = false) {
   for (const l of labels) l.el.classList.toggle('is-active', l.owner === g);
   if (fromCity && d.openOnClick && /^https:\/\//.test(d.link || '')) window.open(d.link, '_blank', 'noopener');
 }
+// ---------- Flying to a building ----------
+// The camera rises over the roofs first, then comes down facing the front door, so it never cuts through the tower.
+function landAt(g) {
+  setFollow(false); setTour(false);
+  const box = new THREE.Box3().setFromObject(g), c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
+  const front = new THREE.Vector3(0.35, 0, 1).normalize().applyQuaternion(g.getWorldQuaternion(new THREE.Quaternion()));
+  const d = Math.max(9, Math.max(s.x, s.y, s.z) * 2.3), above = c.clone().addScaledVector(front, 14); above.y = 46;
+  tweenTo(above, c.clone(), 1.1, 'inout', () => { const p = c.clone().addScaledVector(front, d * 0.9); p.y = c.y + d * 0.34; tweenTo(p, c.clone(), 1.3, 'out'); });
+}
 document.getElementById('info-close').addEventListener('click', closeInfo);
 guideBtn.addEventListener('click', () => { if (guide.hidden && innerWidth < 720) closeInfo(); setGuide(guide.hidden); });
 document.getElementById('guide-close').addEventListener('click', () => setGuide(false));
 // the guide list: clicking a place moves the camera to it and opens its card
 // [key, kind, optional one-line description]
-const GUIDE_ITEMS = [['tower', 'Cashy × NVDA'], ['feel', 'Partner'], ['ipod', 'Partner'], ['pet', 'Future neighbour'], ['factory', 'Roadmap'], ['arcade', 'Roadmap'],
+const GUIDE_ITEMS = [['tower', 'Cashy × NVDA'], ['feel', 'Partner'], ['ipod', 'Partner'], ['pet', 'Future neighbour'], ['factory', 'How it works'], ['arcade', 'Now playing', 'Three games, weekly prizes.'],
   ['bank', 'Now open', 'Turn forgotten dust on Base into $CASHY.'],
   ['bar', 'Leisure'], ['stadium', 'Leisure'], ['datacentre', 'Industrial'], ['station', 'Transport'], ['pier', 'Harbour'], ['cashy', 'Mascot']];
 {
@@ -51,28 +60,32 @@ const GUIDE_ITEMS = [['tower', 'Cashy × NVDA'], ['feel', 'Partner'], ['ipod', '
     b.type = 'button'; b.textContent = (g.userData.info || {}).name || key; s.textContent = kind;
     b.appendChild(s);
     if (desc) { const sm = document.createElement('small'); sm.textContent = desc; b.appendChild(sm); b.classList.add('has-desc'); }
-    b.addEventListener('click', () => { select(g); if (g === cashy) setFollow(true); else flyTo(g); });
+    b.addEventListener('click', () => { select(g); if (g === cashy) setFollow(true); else landAt(g); });
     li.appendChild(b); ul.appendChild(li);
   }
 }
 
-// ---------- Payday counter (demo data) ----------
-let nvda = 0, paydays = 0;
-const nvdaEl = document.getElementById('nvda'), paydaysEl = document.getElementById('paydays'), toast = document.getElementById('toast');
+// ---------- Paid to holders ----------
+// The same figure as on the home page. It is updated by hand in /data/numbers.json (see README).
+fetch(new URL('../../data/numbers.json', import.meta.url)).then((r) => r.json()).then(({ paidUsd, paidAsOf }) => {
+  if (!(paidUsd > 0)) return;
+  document.getElementById('paid').textContent = `$${Math.floor(paidUsd).toLocaleString('en-US')}`;
+  document.getElementById('paid-date').textContent = `as of ${new Date(`${paidAsOf}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+}).catch(() => {});
+
+// ---------- The Payday show: certificates over the streets. A show only, it stands for no real payout. ----------
+const toast = document.getElementById('toast');
 let toastTimer;
-function runPayday() {
-  const amount = 0.0021 + Math.random() * 0.004;
-  const wallets = 400 + Math.floor(Math.random() * 180);
-  nvda += amount; paydays += 1;
-  nvdaEl.textContent = nvda.toFixed(4);
-  paydaysEl.textContent = `${paydays} Payday${paydays === 1 ? '' : 's'} · demo data`;
-  toast.textContent = `Payday: ${amount.toFixed(4)} NVDA printed for ${wallets} wallets`;
-  toast.classList.add('show');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+function runPayday(byHand = false) {
+  if (byHand) {
+    toast.textContent = 'It’s raining $NVDA. Real Paydays come about once a day.';
+    toast.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+  }
   throwStocks(reduceMotion ? 12 : 40);
   app.flash = 1;
 }
-document.getElementById('payday').addEventListener('click', runPayday);
+document.getElementById('payday').addEventListener('click', () => runPayday(true));
 
 // ---------- Entrance ----------
 const intro = document.getElementById('intro');
@@ -117,6 +130,17 @@ renderer.domElement.addEventListener('pointerup', (e) => {
     if (o) { select(o, true); return; }
   }
   closeInfo();
+});
+
+// The home page can send the visitor straight to one building ("city:go:bank").
+addEventListener('message', (e) => {
+  if (e.source !== window.parent || window.parent === window) return;
+  const key = /^city:go:(\w+)$/.exec(e.data)?.[1];
+  if (key && BY_KEY[key]) { select(BY_KEY[key]); landAt(BY_KEY[key]); }
+  if (e.data === 'city:window') { // back on the home page: show the whole city again
+    setFollow(false); setTour(false); setGuide(false); closeInfo(); app.flyTween = null;
+    camera.position.copy(HOME_POS); controls.target.copy(HOME_TGT);
+  }
 });
 
 hooks.select = select;

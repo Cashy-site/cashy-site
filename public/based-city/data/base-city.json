@@ -3,15 +3,15 @@
     "id": "tower",
     "name": "NVDA Tower",
     "tag": "Cashy × NVDA",
-    "text": "The tallest building in Based City, crowned with a giant chip. On every Payday it throws NVDA stock certificates over the streets.",
-    "withCashy": "Cashy’s pool is paired with NVDAc, Coinbase’s tokenized Nvidia stock. 2.14% of every Cashy trade goes to holders, paid in NVDA."
+    "text": "The tallest building in Based City, crowned with a giant chip. On every Payday it throws $NVDA stock certificates over the streets.",
+    "withCashy": "Cashy’s pool is paired with $NVDAc, Coinbase’s tokenized Nvidia stock. 2.14% of every $CASHY trade goes to holders, paid in $NVDA."
   },
   {
     "id": "feel",
     "name": "Feel.cash Exchange",
     "tag": "Launchpad partner",
     "text": "The trading floor of Based City, wrapped in a live ticker band, with twin towers for every stock and the coin paired with it. Where stocks meet internet culture.",
-    "withCashy": "Cashy launches on Feel.cash, paired with NVDAc. Every Cashy trade runs through Feel.cash, and 2.14% of every Cashy trade goes to holders, paid in NVDA.",
+    "withCashy": "Cashy launches on Feel.cash, paired with $NVDAc. Every $CASHY trade runs through Feel.cash, and 2.14% of every $CASHY trade goes to holders, paid in $NVDA.",
     "link": "https://feel.cash",
     "linkLabel": "Visit feel.cash"
   },
@@ -19,8 +19,8 @@
     "id": "ipod",
     "name": "iPod Store",
     "tag": "Neighbour · $IPOD",
-    "text": "A giant white iPod rising from a dark stage. Apple is the company. IPOD is the culture.",
-    "withCashy": "“Buy an iPod for cash”: a crossover between Cashy and IPOD, the Apple-paired coin on Feel.cash, with shared art and joint contests.",
+    "text": "A giant white iPod rising from a dark stage. Apple is the company. $IPOD is the culture.",
+    "withCashy": "“Buy an iPod for cash”: a crossover between Cashy and $IPOD, the Apple-paired coin on Feel.cash, with shared art and joint contests.",
     "link": "https://ipodonchain.com",
     "linkLabel": "Visit ipodonchain.com"
   },
@@ -34,27 +34,29 @@
     "id": "cashy",
     "name": "Cashy",
     "tag": "The Base Note · 8453",
-    "text": "Based City’s own money. He walks the streets and hops across the rooftops. Cash in. NVDA out."
+    "text": "Based City’s own money. He walks the streets and hops across the rooftops. Cash in. $NVDA out."
   },
   {
     "id": "factory",
     "name": "Chip Factory",
-    "tag": "Roadmap · Week 2",
-    "text": "A clean-room chip factory with a wafer for a sign. Home of the Base Printer: how Cashy works, Payday history and Print my receipt."
+    "tag": "How it works",
+    "text": "A clean-room chip factory with a wafer for a sign. Home of the Printer: 2.14% of every $CASHY trade goes to holders, paid in $NVDA, about once a day. Hold at least 100,000 $CASHY to qualify.",
+    "link": "https://cashy.world/printer/",
+    "linkLabel": "Next Payday"
   },
   {
     "id": "arcade",
     "name": "Cashy Arcade",
-    "tag": "Roadmap · Week 4",
-    "text": "A building shaped like an arcade cabinet. Cashy Tower and Printer Panic live here; the weekly top 3 win CASHY.",
+    "tag": "Now playing",
+    "text": "A building shaped like an arcade cabinet. Play Cashy Tower, Cashy Invaders and Cashy Bubbles. The weekly top 3 win $CASHY.",
     "play": "https://cashy.world/arcade/"
   },
   {
     "id": "bank",
     "name": "Based Bank",
     "tag": "Now open",
-    "text": "Based City’s own bank, built like a temple. Turn forgotten dust on Base into $CASHY: Based Bank finds the small balances in your wallet, filters out unsafe tokens and swaps the rest straight to CASHY. New service: start with small amounts.",
-    "withCashy": "Based Bank is Cashy’s own interface, at bank.cashy.world. You sign every step in your own wallet; CASHY lives on Feel.cash.",
+    "text": "Based City’s own bank, built like a temple. Turn forgotten dust on Base into $CASHY: Based Bank finds the small balances in your wallet, filters out unsafe tokens and swaps the rest straight to $CASHY. New service: start with small amounts.",
+    "withCashy": "Based Bank is Cashy’s own interface, at bank.cashy.world. You sign every step in your own wallet; $CASHY lives on Feel.cash.",
     "link": "https://bank.cashy.world",
     "linkLabel": "Open Based Bank",
     "openOnClick": true

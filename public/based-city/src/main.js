@@ -25,6 +25,7 @@ import { cashy, updateCashy } from './cashy.js';
 import { updateStocks } from './payday.js';
 import { fitHome, tourCurve, keyboardFly, clampView, updateFly } from './camera.js';
 import { runPayday, playIntro } from './ui.js';
+import { windowed, skipFrame } from './window.js';
 
 // ---------- Loop ----------
 let nextAuto = 7, winkAt = 4, arcadeAcc = 0;
@@ -32,6 +33,7 @@ const clock = new THREE.Clock();
 const WHITE = new THREE.Color(0xffffff);
 const followTarget = new THREE.Vector3(), delta = new THREE.Vector3();
 function tick() {
+  if (skipFrame()) { requestAnimationFrame(tick); return; }
   const dt = Math.min(clock.getDelta(), 0.05);
   const t = clock.elapsedTime;
   updateTraffic(dt, t);
@@ -57,7 +59,7 @@ function tick() {
   tower.userData.glow.color.set(CASHY_GREEN).lerp(WHITE, app.flash * 0.85);
   glowMat.color.setRGB(0.55 + 0.45 * app.flash, 0.55 + 0.45 * app.flash, 1);
 
-  if (!reduceMotion && !app.introActive && t > nextAuto) { runPayday(); nextAuto = t + 14; }
+  if (!reduceMotion && !app.introActive && !windowed() && t > nextAuto) { runPayday(); nextAuto = t + 14; }
 
   if (app.touring) {
     app.tourU = (app.tourU + dt / 70) % 1;
@@ -83,7 +85,7 @@ drawArcade(0.1, 0);
 buildScatter();
 // Shadows are drawn once: only things that never move cast them, so the shadow map does not need a second pass every frame.
 sun.shadow.autoUpdate = false; sun.shadow.needsUpdate = true;
-playIntro();
+if (windowed()) document.getElementById('intro').hidden = true; else playIntro();
 tick();
 
 addEventListener('resize', () => {
