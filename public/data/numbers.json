@@ -1,0 +1,5 @@
+{
+  "_help": "Used by the home page and by the counter inside Based City. Take paidUsd from 'Total paid' on https://feel.cash/base/cashy-6 and update both lines together.",
+  "paidUsd": 728.15,
+  "paidAsOf": "2026-12-23"
+}

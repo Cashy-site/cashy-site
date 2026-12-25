@@ -26,7 +26,7 @@ function fitHome() {
   }
   HOME_TGT.set(0, ty, 0); HOME_POS.copy(HOME_DIR).multiplyScalar(d).add(HOME_TGT);
   app.homeDist = d;
-  if (!app.introActive) controls.maxDistance = d;
+  if (!app.arriving) controls.maxDistance = d;
 }
 fitHome();
 camera.position.copy(HOME_POS); controls.target.copy(HOME_TGT);
@@ -43,7 +43,7 @@ function setFollow(on) {
 function setTour(on) {
   if (app.touring && !on) controls.target.copy(tourCurve.getPointAt((app.tourU + 0.02) % 1));
   app.touring = on; tourBtn.setAttribute('aria-pressed', String(on));
-  controls.enabled = !on && !app.introActive;
+  controls.enabled = !on && !app.arriving;
   if (on) { app.following = false; followBtn.setAttribute('aria-pressed', 'false'); }
 }
 followBtn.addEventListener('click', () => setFollow(!app.following));

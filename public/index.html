@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cashy $CASHY</title>
+<meta name="description" content="Cashy is the Base Note, number 8453: the cash that builds Based City. Walk into the 3D city, and see how every trade pays holders in $NVDAc.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0000ff">
+<link rel="canonical" href="https://cashy.world/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cashy.world/">
+<meta property="og:title" content="Cashy, the Base Note">
+<meta property="og:description" content="The cash that builds Based City. Come in.">
+<meta property="og:image" content="https://cashy.world/home/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cashy, a green banknote in sunglasses, in front of a window onto Based City at night.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@cashybase">
+<link rel="preload" href="home/fonts/LexendZetta-CASHY.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="home/fonts/Lexend.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Lexend;src:url(home/fonts/Lexend.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Lexend Zetta";src:url(home/fonts/LexendZetta-CASHY.woff2) format("woff2");font-weight:900;font-display:block}
+:root{color-scheme:light;--green:#b3e198;--paper:#dff3cf;--blue:#0000ff;--ink:#06063a;--pad:max(3.2vw,20px);--f:Lexend,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+html.locked,html.locked body{overflow:hidden}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.55 var(--f);overflow-x:clip}
+a{color:inherit}
+h1,h2,p{margin:0}
+h2{font-weight:800;font-size:clamp(46px,8.2vw,148px);line-height:.94;letter-spacing:-.055em;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:62px;padding:0 28px;font:600 19px/1 var(--f);text-decoration:none;border:0;border-radius:10px;transition:transform .18s,background .18s;white-space:nowrap}
+.btn:active{transform:translateY(2px)}
+
+/* 1. The opening: a blue shutter, then the billboard */
+#open{height:330svh;position:relative}
+#app{position:sticky;top:0;height:100svh;min-height:540px;overflow:hidden;background:#fff;--c:0;--h:1}
+#city{position:absolute;inset:0;z-index:0;background:#0e1b50;overflow:hidden;pointer-events:none}
+#cityframe{position:absolute;left:0;top:0;width:100vw;height:100dvh;border:0;transform-origin:0 0;display:block}
+#shutter{position:absolute;inset:0;background:var(--blue);--s:0}
+#shutter::after{content:"";position:absolute;inset:0;opacity:var(--s);background:repeating-linear-gradient(#0000c4 0 3px,#0000 3px 6.25%);border-bottom:10px solid #0000a8}
+#big{position:absolute;z-index:0;left:0;top:0;margin:0;width:max-content;font:900 21vw/.72 "Lexend Zetta",var(--f);letter-spacing:-.13em;padding-right:0;margin-right:-.13em;color:#fff;white-space:nowrap;pointer-events:none;transform-origin:0 0;transform:translate(3.5vw,40svh);will-change:transform}
+#hint{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:26px;display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:600;font-size:clamp(17px,1.5vw,23px);opacity:var(--h)}
+#hint button{display:flex;align-items:center;gap:12px;background:none;border:0;padding:12px 0;font-weight:600}
+#hint :focus-visible{outline-color:#fff}
+#hint i{width:14px;height:14px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-4px) rotate(45deg)}
+#app.set #hint{visibility:hidden}
+#peephole,#said{position:absolute;z-index:2;pointer-events:none}
+#peephole{overflow:hidden;border-radius:10px;box-shadow:0 0 0 clamp(8px,.9vw,14px) #0000c4,0 0 0 calc(clamp(8px,.9vw,14px) + 3px) #6b7bff}
+#peephole::after{content:"";position:absolute;inset:0;border-radius:10px;box-shadow:inset 0 14px 0 -2px #000018}
+#peephole b{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000c4 0 3px,#0000 3px 12.5%),var(--blue);transition:transform .38s cubic-bezier(.3,0,.2,1)}
+#peephole.open b{transform:translateX(-101%)}
+#said{margin:0;padding:13px 20px 14px;border-radius:10px;background:#fff;color:var(--blue);font-weight:700;font-size:clamp(18px,1.55vw,25px);line-height:1.2;letter-spacing:-.02em;width:max-content;max-width:min(26em,calc(50vw - 9vw));opacity:0}
+#said::before{content:"";position:absolute;left:26px;top:-11px;border:solid #0000;border-width:0 11px 12px 11px;border-bottom-color:#fff}
+#said.pop{animation:pop .3s cubic-bezier(.2,1.8,.4,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+#app.set #peephole,#app.set #said,#app.dive #peephole,#app.dive #said{display:none}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;z-index:1}
+#hero{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;padding:0 var(--pad) 28px;opacity:var(--c);visibility:hidden}
+#app.set #hero{visibility:visible}
+#hero{pointer-events:none}#hero>*{pointer-events:auto}
+#tag{font-size:clamp(30px,3.35vw,58px);line-height:1.02;font-weight:700;letter-spacing:-.045em;color:var(--blue);width:8.4em}
+#facts{display:flex;gap:clamp(22px,2.4vw,44px);margin:clamp(12px,1.5vw,24px) 0 0}
+#facts dt{font-size:16px;line-height:1.3}#facts dd{margin:0;font-weight:700;font-size:30px;line-height:1.15;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#pitch{width:28.4vw}
+#pitch .btn{padding:0 clamp(12px,1.4vw,28px);font-size:clamp(15px,1.2vw,20px);gap:11px;flex:1 1 auto}
+#say{margin:0 0 16px;font-size:clamp(16px,1.18vw,21px);line-height:1.5}
+#go{display:flex;gap:10px}
+#enter{background:var(--blue);color:#fff}
+#enter i{width:15px;height:15px;border-radius:2px;background:#fff;transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
+#enter:hover i,#enter:focus-visible i{transform:scale(1.55)}
+.buy{background:var(--green);color:var(--ink)}.buy:hover{background:#a2d684}
+#app.dive{position:fixed;inset:0;height:auto;z-index:20}
+#app.dive #hero,#app.dive #big{opacity:0;pointer-events:none;transition:opacity .4s}
+#app.dive #shutter,#app.dive #hint{display:none}
+/* arriving changes no layer order: the 3D canvas is see-through by then and stays on top, so nothing can blink */
+#app.in #city{pointer-events:auto}#app.in #stage{pointer-events:none}
+#app.in #hero,#app.in #big{visibility:hidden}
+@media(prefers-reduced-motion:reduce){#app.in #stage{visibility:hidden}} /* no flight: the canvas still shows Cashy */
+
+/* 2. The receipt printer */
+#print{background:var(--blue);color:#fff;padding:clamp(64px,9vw,150px) var(--pad) 0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 5vw;overflow:clip}
+#print .copy{padding-bottom:clamp(64px,9vw,150px)}
+#print p{font-size:clamp(19px,1.6vw,25px);line-height:1.45;max-width:27em;margin-top:28px}
+#sizes{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;border:0;padding:0}
+#sizes legend{padding:0;margin-bottom:12px;font-weight:600}
+#sizes button{min-height:62px;padding:0 24px;border:0;border-radius:10px;background:#fff;color:var(--blue);font-weight:700;font-size:21px;font-variant-numeric:tabular-nums}
+#sizes button[aria-pressed=true]{background:var(--green);color:var(--ink)}
+#printer{align-self:start;justify-self:center;width:min(100%,430px);position:relative}
+#slot{height:34px;border-radius:8px;background:var(--ink);position:relative;z-index:2;margin:0 -22px}
+#slot::after{content:"";position:absolute;left:22px;right:22px;bottom:9px;height:6px;border-radius:3px;background:#000}
+#feed{overflow:hidden;margin-top:-12px;position:relative;z-index:3;padding-bottom:60px}
+#receipt{background:#fff;color:var(--ink);padding:44px 30px 52px;transform:translateY(0);font-size:17px;line-height:1.35;--z:12px;
+ -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/calc(2*var(--z)) var(--z) repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--z) + .5px) no-repeat;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/calc(2*var(--z)) var(--z) repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--z) + .5px) no-repeat}
+#receipt.wait{transform:translateY(-100%)}
+#receipt.run{animation:feed 1.9s steps(22) both}
+@keyframes feed{from{transform:translateY(-100%)}to{transform:none}}
+#receipt h3{margin:0;font-size:34px;line-height:1;font-weight:800;letter-spacing:-.05em;color:var(--blue)}
+#receipt small{display:block;font-size:15px;margin-top:6px}
+#receipt dl{margin:26px 0 0;border-top:2px dashed var(--ink)}
+#receipt dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0}
+#receipt dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+#receipt .tot{border-block:2px dashed var(--ink);display:block;padding:16px 0 14px}
+#receipt .tot dd{font-size:64px;line-height:1;font-weight:800;letter-spacing:-.055em;color:var(--blue);margin-top:6px}
+#receipt .bye{margin:20px 0 0;font-size:15px;line-height:1.45;max-width:none}
+
+/* 3. The streets */
+#street{padding:clamp(72px,9vw,150px) 0 0;background:#fff}
+#street .copy{padding:0 var(--pad);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px}
+#street h2{color:var(--blue)}
+#street .copy p{max-width:21em;font-size:clamp(18px,1.45vw,23px);line-height:1.45}
+#street .copy a{font-weight:600;color:var(--blue);text-underline-offset:4px}
+#signs{display:flex;gap:10px;margin:clamp(30px,3.6vw,56px) var(--pad) 0}
+#signs button{flex:1 1 0;min-height:62px;padding:0 18px;border:3px solid var(--blue);border-radius:10px;background:#fff;color:var(--blue);font-weight:700;font-size:clamp(17px,1.5vw,24px);letter-spacing:-.03em;text-align:left;transition:background .15s}
+#signs button:hover{background:#e9ecff}
+#signs button[aria-selected=true]{background:var(--blue);color:#fff}
+#rows{position:relative;background:linear-gradient(#fff 0 calc(100% - 118px),var(--blue) 0)}
+.row{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(12px,1.9vw,38px);height:calc(27.5vw + 118px);max-height:720px;padding:0 var(--pad);list-style:none;margin:0}
+.row[hidden]{display:none}
+.row li{position:relative;flex:0 1 auto;width:18.4%}
+.row li>*{display:block;width:100%;background:none;border:0;padding:0;text-align:left;text-decoration:none;color:#fff}
+.row img{display:block;width:100%;height:auto;margin-bottom:-12px;position:relative;transform-origin:50% 100%;transition:transform .3s cubic-bezier(.2,1.7,.4,1)}
+.row :is(a,button):hover img,.row :is(a,button):focus-visible img{transform:scale(1.06)}
+.row :focus-visible{outline-color:var(--ink)}
+.row span{display:block;height:118px;padding-top:28px;font-size:15px;line-height:1.3;color:#fff;white-space:nowrap}
+.row b{display:block;font-weight:700;font-size:18px;letter-spacing:-.02em}
+.row.rise li{animation:rise .5s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--i)*45ms)}
+@keyframes rise{from{transform:translateY(60px);opacity:0}}
+.row .fill{display:none}
+
+/* 4. The note */
+#note{background:var(--blue);color:#fff;padding:clamp(64px,8vw,130px) var(--pad) 34px}
+#note :focus-visible{outline-color:#fff}
+#note .copy{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px}
+#note .copy h2{max-width:7em}
+#note .copy p{max-width:21em;font-size:clamp(18px,1.45vw,23px);line-height:1.45}
+#bill{display:block;width:100%;border:0;padding:0;background:none;margin:clamp(34px,5vw,80px) 0 0;transition:transform .35s cubic-bezier(.2,1.4,.4,1);transform:rotate(-1.6deg)}
+#bill:hover{transform:rotate(0)}
+#bill svg{display:block;width:100%;height:auto;overflow:visible}
+#under{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 30px;margin-top:clamp(34px,4.5vw,70px)}
+#under p{font-size:18px;font-weight:600;overflow-wrap:anywhere}
+#fine{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:54px;font-size:15px}
+#fine a{font-weight:600;text-underline-offset:4px;padding-block:6px}
+#fine span{margin-left:auto;max-width:44em;padding-block:6px}
+
+/* no WebGL, or the 3D could not load */
+.flat #open{height:auto}.flat #app{position:relative}.flat #stage,.flat #hint,.flat #peephole,.flat #said,.flat #cityframe{display:none}
+.flat #hero{visibility:visible;opacity:1}.flat #tag,.flat #hero{color:#fff}.flat #enter{background:#fff;color:var(--blue)}.flat #enter i{background:var(--blue)}
+
+@media(max-width:860px){
+ body{font-size:17px}
+ #open{height:300svh}#said{max-width:calc(100vw - 40px)}#hint{justify-content:center}#hint>span{display:none}
+ #hero{display:block;padding:0 20px 20px}
+ #tag{font-size:clamp(30px,8.6vw,40px);width:auto}
+ #facts{margin:10px 0 14px}#facts div{display:flex;align-items:baseline;gap:8px}#facts dt{font-size:15px}#facts dd{font-size:22px}
+ #pitch{width:auto}#say{display:none}
+ #pitch .btn{min-height:56px;padding:0 12px;font-size:17px}
+ h2{font-size:clamp(50px,15.5vw,96px)}
+ #print{grid-template-columns:minmax(0,1fr)}#print .copy{padding-bottom:54px}
+ #sizes button{flex:1 1 auto;padding:0 14px;font-size:19px}
+ #printer{width:calc(100% - 44px)}
+ #signs{display:grid;grid-template-columns:1fr 1fr;gap:8px}#signs button{min-height:54px;padding:0 12px;font-size:16px;white-space:nowrap}
+ #rows{background:none}
+ .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;height:auto;padding:0}
+ .row li{width:auto;display:flex;align-items:flex-end;padding-top:26px;background:linear-gradient(#fff 0 calc(100% - 62px),var(--blue) 0)}
+ .row .fill{display:flex;align-self:stretch}
+ .row img{width:auto;max-width:82%;height:auto;max-height:190px;margin:0 auto -8px}
+ .row span{height:62px;padding:18px 4px 0;text-align:center;font-size:0}.row b{font-size:14px;letter-spacing:-.03em}
+ 
+ #bill{width:150%;margin-left:-4%}#note{overflow:clip}
+ #under .btn{width:100%}#fine span{margin-left:0}
+}
+@media(max-height:760px) and (min-width:861px){#say{display:none}}
+@media(max-width:1180px) and (min-width:861px){#say,#enter i{display:none}#pitch{width:27vw}#go{flex-direction:column;align-items:stretch}#pitch .btn{min-height:50px}.row span{font-size:12px}.row b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){#open{height:100svh}#hint{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="open"><div id="app">
+  <div id="city"><iframe id="cityframe" name="city-window" title="Based City" src="based-city/index.html" tabindex="-1"></iframe><div id="shutter"></div></div>
+  <h1 id="big" aria-label="Cashy">CASHY</h1>
+  <canvas id="stage" role="img" aria-label="Cashy, a green banknote in sunglasses and a black leather jacket, flipping a coin in front of a wide window onto a city at night"></canvas>
+  <div id="peephole" aria-hidden="true"><b></b></div><p id="said" aria-hidden="true"></p>
+  <div id="hint"><span>The Base Note, number 8453</span><button type="button" id="down"><span id="downt">Scroll to get in</span><i></i></button></div>
+  <main id="hero">
+    <div>
+      <p id="tag">The cash that builds Based City.</p>
+      <dl id="facts"><div><dt>Paid to holders</dt><dd id="paid">$728</dd></div><div><dt>Holders</dt><dd id="hold">65</dd></div></dl>
+    </div>
+    <div id="pitch">
+      <p id="say">New tower going up? He pays the crew. New project moving in? He covers the bricks. This city runs on Cashy.</p>
+      <div id="go">
+        <a class="btn" id="enter" href="based-city/"><i></i>Enter Based City</a>
+        <a class="btn buy" href="https://feel.cash/base/cashy-6" target="_blank" rel="noopener">Buy $CASHY</a>
+      </div>
+    </div>
+  </main>
+</div></div>
+
+<section id="print" aria-labelledby="h-print">
+  <div class="copy">
+    <h2 id="h-print">Cash in. $NVDA out.</h2>
+    <p>Every $CASHY trade pays a 3% fee. Most of it, 2.14% of the trade, goes to holders, paid in $NVDAc: Nvidia stock as a token on Base. Payday comes about once a day. Hold at least 100,000 $CASHY to be on the list.</p>
+    <fieldset id="sizes"><legend>Pick a trade, print the receipt</legend>
+      <button type="button" data-n="100" aria-pressed="true">$100</button><button type="button" data-n="1000" aria-pressed="false">$1,000</button><button type="button" data-n="10000" aria-pressed="false">$10,000</button>
+    </fieldset>
+  </div>
+  <div id="printer"><div id="slot"></div><div id="feed"><div id="receipt" aria-live="polite">
+    <h3>Cashy</h3><small>The Base Note, number 8453</small>
+    <dl>
+      <div><dt>Someone trades</dt><dd id="r-n">$100.00</dd></div>
+      <div><dt>Trade fee, 3%</dt><dd id="r-fee">$3.00</dd></div>
+      <div class="tot"><dt>To holders, in $NVDAc</dt><dd id="r-out">$2.14</dd></div>
+    </dl>
+    <p class="bye">Shared between holders with 100,000 $CASHY or more. An example of how the fee splits, not a forecast.</p>
+  </div></div></div>
+</section>
+
+<section id="street" aria-labelledby="h-street">
+  <div class="copy"><h2 id="h-street">Pick a door.</h2><p>Choose a street, tap a building, and you land at its front door inside the live city. Got a Base project? <a href="https://x.com/cashybase" target="_blank" rel="noopener">Ask for a plot</a></p></div>
+  <div id="signs" role="tablist" aria-label="Streets of Based City"></div>
+  <div id="rows"></div>
+</section>
+
+<section id="note" aria-labelledby="h-note">
+  <div class="copy"><h2 id="h-note">Check the serial number.</h2><p>Fake coins can copy the name, the face and the shades. They can’t copy this number. Tap the note to copy the real contract address.</p></div>
+  <button id="bill" type="button" aria-label="Copy the $CASHY contract address, 0x5cE0352bf2E6d98569D7b9cC5a968aE17757fEe1">
+    <svg viewBox="0 0 1400 600" aria-hidden="true" font-family="Lexend,system-ui,sans-serif">
+      <defs><clipPath id="ov"><path d="M300 -300H1100V330H926A226 231 0 0 1 474 330H300Z"/></clipPath></defs>
+      <rect width="1400" height="600" rx="10" fill="#e6f6d8"/>
+      <g fill="none" stroke="#5f9e4c" stroke-width="1.3"><path id="g1" opacity=".55"/><path id="g2" opacity=".55"/><path id="g3" opacity=".28"/></g>
+      <rect x="26" y="26" width="1348" height="548" rx="4" fill="none" stroke="#2c6b2a" stroke-width="9"/>
+      <rect x="44" y="44" width="1312" height="512" rx="2" fill="none" stroke="#2c6b2a" stroke-width="2"/>
+      <ellipse cx="700" cy="330" rx="230" ry="235" fill="#0000ff" stroke="#2c6b2a" stroke-width="9"/>
+      <image href="home/img/bust.webp" x="352" y="-150" width="696" height="773" clip-path="url(#ov)"/>
+      <g fill="#1f5420" font-weight="800" letter-spacing="-5"><text x="74" y="146" font-size="104">8453</text><text x="1326" y="530" font-size="104" text-anchor="end">8453</text></g>
+      <g fill="#1f5420"><text x="1326" y="112" font-size="40" font-weight="700" text-anchor="end" letter-spacing="-1">Based City</text><text x="1326" y="148" font-size="23" text-anchor="end">The Base Note</text><text x="76" y="188" font-size="19">Eight thousand four hundred fifty-three</text></g>
+      <g fill="#1f5420" font-weight="700" font-size="31"><text x="76" y="452">0x5cE0352bf2E6</text><text x="76" y="490">d98569D7b9cC5a</text><text x="76" y="528">968aE17757fEe1</text></g>
+      <text x="76" y="412" font-size="19" fill="#1f5420">Serial number, also the contract</text>
+    </svg>
+  </button>
+  <div id="under"><p id="copied" aria-live="polite"></p><a class="btn buy" href="https://feel.cash/base/cashy-6" target="_blank" rel="noopener">Buy $CASHY on Feel.cash</a></div>
+  <footer id="fine"><a href="https://x.com/cashybase" target="_blank" rel="noopener">X</a><a href="https://cashybase.gitbook.io/whitepaper/" target="_blank" rel="noopener">Whitepaper</a><a href="https://bank.cashy.world" target="_blank" rel="noopener">Based Bank</a><a href="arcade/">Arcade</a><a href="printer/">Printer</a><a href="roadmap/">Roadmap</a><span>Cashy is a meme coin, not a promised return. Not affiliated with Nvidia, Coinbase, Base or Feel.cash.</span></footer>
+</section>
+
+<script type="importmap">{"imports":{"three":"./home/vendor/three/three.module.min.js"}}</script>
+<script src="home/streets.js"></script>
+<script>
+{
+  const $=i=>document.getElementById(i),CA='0x5cE0352bf2E6d98569D7b9cC5a968aE17757fEe1';
+  // receipt
+  const m=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'}),R=$('receipt'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const print=()=>{R.classList.remove('wait','run');if(!still){void R.offsetWidth;R.classList.add('run')}};
+  $('sizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;for(const x of $('sizes').querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);$('r-n').textContent=m(n);$('r-fee').textContent=m(n*.03);$('r-out').textContent=m(n*.0214);print()});
+  if(!still&&'IntersectionObserver'in window){R.classList.add('wait');const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){o.disconnect();print()}},{threshold:.9});o.observe($('slot'))}
+  // engraving on the note
+  const ring=(cx,cy,R,r,d,turns,sx=1)=>{let p='';for(let i=0;i<=1400;i++){const t=i/1400*turns*Math.PI*2,k=(R-r)/r;p+=(i?'L':'M')+(cx+sx*((R-r)*Math.cos(t)+d*Math.cos(k*t))).toFixed(1)+' '+(cy+(R-r)*Math.sin(t)-d*Math.sin(k*t)).toFixed(1)}return p};
+  $('g1').setAttribute('d',ring(330,310,150,34,74,17));$('g2').setAttribute('d',ring(1090,290,170,46,92,23));$('g3').setAttribute('d',ring(700,300,236,26,40,13,2.6));
+  // copy
+  $('bill').addEventListener('click',async()=>{let t='Contract address copied.';try{await navigator.clipboard.writeText(CA)}catch{t=CA}$('copied').textContent=t});
+  $('down').addEventListener('click',()=>scrollTo({top:$('open').offsetHeight-$('app').offsetHeight,behavior:'smooth'}));
+  const STREETS=window.STREETS||[],X='https://x.com/cashybase';
+  const show=n=>{[...$('signs').children].forEach((b,i)=>{b.setAttribute('aria-selected',i===n);b.tabIndex=i===n?0:-1});[...$('rows').children].forEach((r,i)=>{r.hidden=i!==n;r.classList.toggle('rise',i===n)})};
+  STREETS.forEach(({name,buildings},n)=>{
+    const t=document.createElement('button');t.type='button';t.role='tab';t.id='s'+n;t.textContent=name;t.setAttribute('aria-controls','r'+n);t.addEventListener('click',()=>show(n));$('signs').append(t);
+    const u=document.createElement('ul');u.className='row';u.id='r'+n;u.setAttribute('role','tabpanel');u.setAttribute('aria-labelledby','s'+n);
+    buildings.forEach((b,i)=>{const li=document.createElement('li');li.style.setProperty('--i',i);
+      const label=`<span><b>${b.name}</b>${b.line}</span>`,img=`<img src="home/img/${b.plot?'plot':b.pic}.webp" alt="" loading="lazy">`;
+      li.innerHTML=b.plot?`<a href="${X}" target="_blank" rel="noopener">${img}${label}</a>`:b.place?`<button type="button" data-place="${b.place}">${img}${label}</button>`:`<div>${img}${label}</div>`;u.append(li)});
+    for(let i=buildings.length;i%3;i++){const li=document.createElement('li');li.className='fill';li.setAttribute('aria-hidden','true');u.append(li)} // phones show three in a row: the street runs on under the empty places
+    $('rows').append(u)});
+  $('signs').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const k=[...$('signs').children],n=(k.indexOf(document.activeElement)+d+k.length)%k.length;show(n);k[n].focus()});
+  show(0);$('r0').classList.remove('rise');
+  // Paid to holders comes from data/numbers.json (updated by hand), holders from the public Base explorer. If either fails, the figure in the HTML stays.
+  fetch('data/numbers.json').then(r=>r.json()).then(j=>{if(j.paidUsd>0){$('paid').textContent='$'+Math.floor(j.paidUsd).toLocaleString('en-US');$('paid').title='As of '+j.paidAsOf}}).catch(()=>{});
+  fetch('https://base.blockscout.com/api/v2/tokens/'+CA).then(r=>r.json()).then(j=>{const n=+(j.holders_count||j.holders);if(n>0)$('hold').textContent=n.toLocaleString('en-US')}).catch(()=>{});
+  // The 3D is still not there after 15 s (blocked script, very old browser): show the plain first screen.
+  setTimeout(()=>{if(!$('app').classList.contains('ready'))document.documentElement.classList.add('flat')},15000);
+}
+</script>
+<script type="module" src="home/scene.js"></script>
+</body>
+</html>

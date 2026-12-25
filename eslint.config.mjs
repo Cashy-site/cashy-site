@@ -14,6 +14,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Third-party three.js copied as-is for the standalone Based City page.
     "public/based-city/vendor/**",
+    "public/home/vendor/**",
   ]),
 ]);
 
