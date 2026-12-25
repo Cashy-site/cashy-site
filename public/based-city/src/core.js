@@ -6,14 +6,11 @@ import { CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const host = document.getElementById('scene');
 
-// stagger the intro letters
-document.querySelectorAll('.intro-title .word span').forEach((s, i) => { s.style.animationDelay = (0.25 + i * 0.06) + 's'; });
-
 let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ antialias: true });
 } catch (e) {
-  document.getElementById('intro').hidden = true;
+  document.body.classList.add('live');
   host.innerHTML = '<div class="fallback">Based City needs WebGL. Open this page in a recent browser on a device with graphics enabled.</div>';
   throw e;
 }
@@ -93,7 +90,7 @@ function signTex(text, { w = 256, h = 64, bg = '#0000ff', fg = '#ffffff', font =
 function put(parent, obj, x = 0, y = 0, z = 0) { obj.position.set(x, y, z); parent.add(obj); return obj; }
 
 // Shared state that more than one module changes, and late-bound callbacks (set in ui.js).
-const app = { following: false, touring: false, tourU: 0, introActive: false, flyTween: null, flash: 0, homeDist: 100 };
+const app = { following: false, touring: false, tourU: 0, arriving: false, flyTween: null, flash: 0, homeDist: 100 };
 const hooks = { select() {}, escape() {} };
 // per-frame animations registered by buildings: (dt, t) => {}. Not run when the visitor prefers reduced motion.
 const tickers = [];

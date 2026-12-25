@@ -30,7 +30,7 @@
   color-scheme: dark;
 }
 html, body { height: 100%; margin: 0; }
-body { background: var(--blue); color: var(--white); font-family: var(--font-ui); overflow: hidden; }
+body { background: #0e1b50; /* the night sky, so nothing flashes while the city loads */ color: var(--white); font-family: var(--font-ui); overflow: hidden; }
 [hidden] { display: none !important; }
 #scene { position: fixed; inset: 0; }
 #scene canvas { display: block; touch-action: none; outline: none; }
@@ -150,26 +150,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--white); outline
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 .fallback { position: fixed; inset: 0; display: grid; place-items: center; padding-inline: 24px; text-align: center; font-size: 15px; color: var(--soft); }
 
-/* Intro */
-.intro {
-  position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; text-align: center;
-  background-color: var(--blue);
-  background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
-  background-size: 64px 64px;
-  transition: opacity .7s ease, transform .9s ease;
-}
-.intro.out { opacity: 0; transform: scale(1.25); pointer-events: none; }
-.intro-inner { display: flex; flex-direction: column; align-items: center; gap: 22px; padding-inline: 20px; }
-.intro-eyebrow { font: 500 13px/1.3 var(--font-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--soft); opacity: 0; animation: fadeUp .5s ease .1s forwards; }
-.intro-title { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .28em; font-size: clamp(54px, 13vw, 168px); font-weight: 600; letter-spacing: -0.05em; line-height: .95; }
-.intro-title .word { display: inline-flex; overflow: hidden; padding: 0 .04em .12em; }
-.intro-title .word span { display: inline-block; transform: translateY(120%); animation: rise .6s cubic-bezier(.2,.8,.2,1) forwards; }
-.intro-bar { width: min(280px, 60vw); height: 2px; background: rgba(255,255,255,.25); overflow: hidden; }
-.intro-bar i { display: block; height: 100%; width: 100%; background: var(--white); transform: scaleX(0); transform-origin: left; animation: fill 1.9s ease .3s forwards; }
-.intro-skip { background: transparent; border: 1px solid rgba(255,255,255,.5); color: var(--white); font: 500 12px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; padding: 9px 12px; border-radius: 8px; cursor: pointer; opacity: 0; animation: fadeUp .4s ease .9s forwards; }
-@keyframes rise { to { transform: translateY(0); } }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@keyframes fill { to { transform: scaleX(1); } }
+/* The city fades in when it is ready; the interface follows when the visitor has arrived */
+#scene { opacity: 0; transition: opacity .8s ease; }
+.live #scene { opacity: 1; }
+body:not(.live) :is(.top, .dock, .labels) { opacity: 0; pointer-events: none; }
 
 @media (max-width: 720px) {
   h1 { font-size: 26px; }
@@ -182,7 +166,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--white); outline
   .guide { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 124px); max-height: 58vh; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .toast, .intro { transition: none; }
+  .toast, .top, .dock, .labels, #scene { transition: none; }
   .tag3d .dot { animation: none; }
 }
 </style>
@@ -240,25 +224,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--white); outline
   <ul id="guide-list"></ul>
   <h3>Getting around</h3>
   <p class="keys">Drag: orbit · Right-drag or two fingers: pan<br>Scroll or pinch: zoom to the cursor<br>W A S D: fly · R / F: up and down<br>Tap a building or its label for details</p>
-  <div class="actions">
-    <button class="go" id="replay" type="button">Replay the entrance</button>
-  </div>
   <p class="note">Cashy is a meme coin. Fees are shared with holders in $NVDA stock; this is not a promised return. Not affiliated with Nvidia, Coinbase, Base, Feel.cash or IPOD.</p>
 </aside>
 
 <div class="toast" id="toast" role="status"></div>
 
-<div class="intro" id="intro">
-  <div class="intro-inner">
-    <span class="intro-eyebrow">$CASHY invites you to enter</span>
-    <div class="intro-title" aria-label="Based City">
-      <span class="word" aria-hidden="true"><span>B</span><span>a</span><span>s</span><span>e</span><span>d</span></span>
-      <span class="word" aria-hidden="true"><span>C</span><span>i</span><span>t</span><span>y</span></span>
-    </div>
-    <div class="intro-bar"><i></i></div>
-    <button class="intro-skip" id="intro-skip" type="button">Skip</button>
-  </div>
-</div>
 
 <script type="importmap">
 { "imports": {

@@ -269,7 +269,7 @@ function leave() { if (diveT < 0) return; tell('city:window'); diveT = -1; arriv
 enter.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(); });
 addEventListener('message', e => { if (e.source === cityFrame.contentWindow && e.data === 'city:exit') history.back(); });
 addEventListener('popstate', e => { if (e.state?.city) location.reload(); else leave(); });
-cityFrame.addEventListener('load', () => { cityUp = true; if (arrived) tell('city:arrive'); });
+addEventListener('message', e => { if (e.source !== cityFrame.contentWindow || e.data !== 'city:ready') return; cityUp = true; if (arrived) { tell('city:arrive'); if (goal) tell('city:go:' + goal); } });
 addEventListener('resize', () => { size(); if (still) draw(); });
 
 /* ---------- acting ---------- */

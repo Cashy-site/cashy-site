@@ -22,7 +22,7 @@ Copy of the inner pages (Arcade, Printer, Roadmap, Whitepaper) lives in `content
 | Texts and layout | `public/index.html` |
 | 3D: opening, Cashy, flight into the city | `public/home/scene.js` |
 
-- **How it works:** Based City runs live in an iframe behind the 3D window. A click flies in and hands over the screen; the address becomes `/based-city/`, and Exit or the browser's Back button returns home. The two pages talk through `postMessage` (`city:arrive`, `city:window`, `city:go:<building>`, `city:sleep`, `city:wake`, `city:exit`; city side in `public/based-city/src/window.js`).
+- **How it works:** Based City runs live in an iframe behind the 3D window. A click flies in and hands over the screen; the address becomes `/based-city/`, and Exit or the browser's Back button returns home. The two pages talk through `postMessage` (`city:arrive`, `city:window`, `city:go:<building>`, `city:sleep`, `city:wake`, `city:exit`, `city:ready`; city side in `public/based-city/src/window.js`).
 - **Holders** come live from base.blockscout.com. If that fails, the number written in the HTML stays, so refresh it there now and then.
 - **Fallbacks:** without WebGL a plain first screen is shown; with reduced motion the page skips the opening.
 - **Preview:** `npm run build && npx serve out`. `next dev` does not serve `/`; use `http://localhost:3000/index.html` there.

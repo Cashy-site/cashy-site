@@ -40,9 +40,9 @@ Only two page backgrounds: white and Base blue, taking turns. No gradients as de
 
 ## Signature pieces
 
-1. **The opening**: a full blue screen with CASHY and a peephole. Cashy looks out, talks, gets bored, walks off, comes back. Scrolling shuts the peephole and pulls back to a shop shutter, it rolls up on the live city, Cashy hops in. A click on the window flies into the city. No menu in between.
+1. **The opening**: a full blue screen with CASHY and a peephole. Cashy looks out, talks, gets bored, walks off, comes back. Scrolling shuts the peephole and pulls back to a shop shutter, it rolls up on the live city, Cashy hops in. A click on the window flies into the city. No menu and no loading screen in between: the city fades in on the night sky.
 2. **The receipt**: white paper, dashed lines, torn edge. Any number about fees or payouts goes on one.
-3. **The streets**: real building cut-outs on a blue ground line, one street at a time, six or seven per street. Full color = moved in, opens the city at that door. Blue outline = not moved in yet. Never stock icons.
+3. **The streets**: real building cut-outs on a blue ground line, one street at a time, always five places of the same size on the same square plot. A house = moved in, opens the city at that door. An empty plot with a board = free. Never stock icons.
 4. **The note**: 8453 banknote. The contract address is the serial number, in engraving green. The only blue on it is behind Cashy.
 
 ## Motion
@@ -57,7 +57,6 @@ Only two page backgrounds: white and Base blue, taking turns. No gradients as de
 - Always `$CASHY` and `$NVDA`. The city is "Based City". Use the blue square emoji, never the blue circle.
 - Partner messages use "I", never "we".
 - Never promise returns. Label examples as examples.
-- Do not name coming partners or say how many buildings are coming.
 
 ## Don't
 

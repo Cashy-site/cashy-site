@@ -87,40 +87,21 @@ function runPayday(byHand = false) {
 }
 document.getElementById('payday').addEventListener('click', () => runPayday(true));
 
-// ---------- Entrance ----------
-const intro = document.getElementById('intro');
-let introTimers = [], replay = false;
-function endIntro() {
-  introTimers.forEach(clearTimeout); introTimers = [];
-  intro.classList.add('out');
-  introTimers.push(setTimeout(() => { intro.hidden = true; }, 900));
-  // glide down from above the city. The zoom limit is lifted for the glide and set again when it lands.
-  controls.maxDistance = Infinity;
-  camera.position.set(HOME_POS.x * 0.35, 150, HOME_POS.z * 0.35 + 0.1);
-  controls.target.set(0, 0, 0);
-  tweenTo(HOME_POS.clone(), HOME_TGT.clone(), 2.6, 'out', () => { app.introActive = false; controls.enabled = !app.touring; controls.maxDistance = app.homeDist; });
+// ---------- Arriving ----------
+// Someone who opens /based-city/ directly glides down from above. From the home page Cashy's window is the way in, so nothing extra plays.
+function glideIn() {
+  if (reduceMotion) return;
+  app.arriving = true; controls.enabled = false; controls.maxDistance = Infinity;   // the zoom limit is set again on landing
+  camera.position.set(HOME_POS.x * 0.35, 150, HOME_POS.z * 0.35 + 0.1); controls.target.set(0, 0, 0);
+  tweenTo(HOME_POS.clone(), HOME_TGT.clone(), 2.6, 'out', () => { app.arriving = false; controls.enabled = !app.touring; controls.maxDistance = app.homeDist; });
 }
-function playIntro() {
-  setFollow(false); setTour(false); setGuide(false); closeInfo();
-  if (reduceMotion) { intro.hidden = true; return; }
-  app.introActive = true; controls.enabled = false;
-  intro.hidden = false; intro.classList.remove('out');
-  // restart the CSS animations
-  intro.querySelectorAll('.intro-eyebrow, .intro-title .word span, .intro-bar i, .intro-skip').forEach((el) => { el.style.animationName = 'none'; void el.offsetWidth; el.style.animationName = ''; });
-  // The entrance lasts 2.3 s from page load. On a slow device, building the city can take longer than that,
-  // so the first time it still stays up for a moment after the city is ready instead of vanishing at once.
-  introTimers.push(setTimeout(endIntro, replay ? 2300 : Math.max(700, 2300 - performance.now())));
-  replay = true;
-}
-document.getElementById('intro-skip').addEventListener('click', endIntro);
-document.getElementById('replay').addEventListener('click', playIntro);
 
 // ---------- Picking: tap a building or the ground ----------
 const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
 let downAt = null;
-renderer.domElement.addEventListener('pointerdown', (e) => { downAt = [e.clientX, e.clientY]; if (!app.introActive) app.flyTween = null; });
+renderer.domElement.addEventListener('pointerdown', (e) => { downAt = [e.clientX, e.clientY]; if (!app.arriving) app.flyTween = null; });
 renderer.domElement.addEventListener('pointerup', (e) => {
-  if (app.introActive || !downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) return;
+  if (app.arriving || !downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) return;
   ptr.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
   ray.setFromCamera(ptr, camera);
   const hits = ray.intersectObjects(PLACES, true);
@@ -146,4 +127,4 @@ addEventListener('message', (e) => {
 hooks.select = select;
 hooks.escape = () => { closeInfo(); setGuide(false); };
 
-export { runPayday, playIntro };
+export { runPayday, glideIn };
