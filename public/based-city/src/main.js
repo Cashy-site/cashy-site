@@ -87,6 +87,7 @@ buildScatter();
 // Shadows are drawn once: only things that never move cast them, so the shadow map does not need a second pass every frame.
 sun.shadow.autoUpdate = false; sun.shadow.needsUpdate = true;
 if (!windowed()) glideIn();
+else { updateLabels(); renderer.render(scene, camera); labelRenderer.render(scene, camera); }   // the first picture is slow to make: do it now, not when the shutter opens
 tick();
 document.body.classList.add('live');
 if (window.parent !== window) window.parent.postMessage('city:ready', '*');   // the home page repeats its last message if the visitor was faster
@@ -95,4 +96,5 @@ addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight); labelRenderer.setSize(innerWidth, innerHeight);
   fitHome();   // the start view and the zoom limit follow the window
+  renderer.render(scene, camera);   // a resized canvas is empty until it is drawn again
 });

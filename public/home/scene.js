@@ -184,8 +184,10 @@ stroke([[.14, .755], [.21, .8], [.3, .785], [.385, .725], [.43, .675]], .056, be
 stroke([[.505, .68], [.55, .75], [.62, .815], [.7, .835], [.765, .8]], .056, bell(.16, .42));
 stroke([[.31, .285], [.39, .238], [.49, .232], [.58, .268], [.655, .335]], .03, bell(.3, .12));
 stroke([[.63, .352], [.662, .34], [.684, .312]], .021, bell(.4, .4));
+// The lenses are flat, so a mirror finish lights up a whole lens for a frame or two whenever he turns his head. Only the close-up in the peephole keeps the mirror.
+const shinyLens = mat({ color: '#05050b', roughness: .07, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 1.5 }), lensM = mat({ color: '#0b0b13', roughness: .5, specularIntensity: .25, envMapIntensity: .5 });
 {
-  const lensM = mat({ color: '#05050b', roughness: .07, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 1.5 }), VV = .572;
+  const VV = .572;
   const place = (o, u, v, off, tilt) => { const f = frameAt(u, v); o.matrixAutoUpdate = true; o.position.copy(f.p.addScaledVector(f.z, off)); o.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(f.x, f.y, f.z)); o.rotateZ(tilt); };
   for (const s of [-1, 1]) {
     const a = new THREE.Shape(), w = .268, h = .13, k = .045;
@@ -228,12 +230,13 @@ const burst = () => BP.forEach(b => { b.p.set(cashy.position.x + (Math.random() 
 let W = 1, H = 1, dist = 15, wide = true;
 const openEl = $('open'), heroEl = $('hero'), shutter = $('shutter'), SC = .82; let U = 1; cashy.scale.setScalar(SC);
 function size() {
-  const dive = app.classList.contains('dive'); W = dive ? innerWidth : canvas.clientWidth; H = dive ? innerHeight : canvas.clientHeight; wide = innerWidth > 860;
+  const dive = app.classList.contains('dive'), w0 = W, h0 = H, r = Math.min(devicePixelRatio || 1, innerWidth > 860 ? 2 : 1.75); W = canvas.clientWidth; H = canvas.clientHeight; wide = innerWidth > 860;
   if (!dive) U = wide ? H : H - heroEl.offsetHeight + 6; // on phones the text sits under the scene, so the scene uses the part above it
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, wide ? 2 : 1.75)); renderer.setSize(W, H, false);
+  const same = W === w0 && H === h0 && r === renderer.getPixelRatio(); if (same && dive) return false; // nothing to rebuild when the dive starts
+  if (!same) { renderer.setPixelRatio(r); renderer.setSize(W, H, false); } // this empties the canvas, so only when needed
   camera.aspect = W / H; dist = 13.1 * H / U;
   const hh = (dist - D.z) * Math.tan(27 * Math.PI / 360), hu = hh * U / H, top = 2.45 + hu - (wide ? .48 : .5); // half the visible height at the billboard
-  D.w = 2 * hh * camera.aspect * (wide ? .945 : .9) - D.f * 2; D.y = 2.45 - hu * (wide ? .4 : .52); D.h = top - D.y; buildDoor();
+  D.w = 2 * hh * camera.aspect * (wide ? .945 : .9) - D.f * 2; D.y = 2.45 - hu * (wide ? .4 : .52); D.h = top - D.y; buildDoor(); return true;
 }
 // ---------- the opening: scroll pulls the camera back from the blue shutter, the shutter rolls up, Cashy hops in ----------
 const still0 = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -253,7 +256,11 @@ let goal = '', backTo = 0;
 // Fly into the city. `place` is a building key from the street further down the page.
 function go(place = '') {
   if (diveT >= 0) return; goal = place; backTo = scrollY; hover = 1;
-  const t0 = performance.now(), start = () => { if (Math.abs(scrollY - endY()) > 2 && performance.now() - t0 < 1400) return requestAnimationFrame(start); scrollTo(0, endY()); sp = raw = 1; wake(true); document.documentElement.classList.add('locked'); diveT = now; app.classList.add('dive'); size(); if (still) arrive(); };
+  const t0 = performance.now(), start = () => {
+    if (!still && (Math.abs(scrollY - endY()) > 2 || sp < .985) && performance.now() - t0 < 2400) return requestAnimationFrame(start); // let the opening finish instead of cutting to its end
+    scrollTo(0, endY()); sp = raw = 1; wake(true);
+    const bar = innerWidth - document.documentElement.clientWidth; document.documentElement.classList.add('locked'); app.style.right = bar + 'px'; // the scrollbar goes, its place stays until the city is in front
+    diveT = now; app.classList.add('dive'); const resized = size(); if (still) arrive(); else if (resized) { act(now, 0); draw(); } };
   if (Math.abs(scrollY - endY()) > 2) scrollTo({ top: endY(), behavior: still ? 'auto' : 'smooth' }); start();
 }
 document.querySelectorAll('[data-place]').forEach(b => b.addEventListener('click', () => go(b.dataset.place)));
@@ -263,14 +270,16 @@ function cityOn(on) { if (on !== cityUp) { cityUp = on; tell(on ? 'city:wake' : 
 function wake(on) { if (on === awake || arrived || still) return; awake = on; if (!on) cityOn(false); last = performance.now(); renderer.setAnimationLoop(on ? loop : null); }
 new IntersectionObserver(([e]) => { if (diveT < 0) wake(e.isIntersecting); }).observe(openEl);
 function arrive() { // no menu, no second click: the city is already running, so just hand over the screen
-  arrived = true; renderer.setAnimationLoop(null); app.classList.add('in'); cityBox.style.clipPath = 'none'; cityFrame.style.transform = 'none'; tell('city:arrive'); if (goal) tell('city:go:' + goal); cityFrame.focus({ preventScroll: true });
+  arrived = true; renderer.setAnimationLoop(null); app.classList.add('in'); app.style.right = '';
+  cityBox.style.clipPath = 'polygon(0 0,100% 0,100% 100%,0 100%)'; cityFrame.style.transform = 'translate(0px,0px) scale(1)'; // same kind of layer as in flight, so the browser has nothing to rebuild
+  tell('city:arrive'); if (goal) tell('city:go:' + goal); cityFrame.focus({ preventScroll: true });
   history.pushState({ city: 1 }, '', '/based-city/'); }
-function leave() { if (diveT < 0) return; tell('city:window'); diveT = -1; arrived = false; hover = 0; app.classList.remove('dive', 'in'); document.documentElement.classList.remove('locked'); size(); scrollTo(0, goal ? backTo : endY()); last = performance.now(); if (still) frame(); else renderer.setAnimationLoop(loop); }
+function leave() { if (diveT < 0) return; tell('city:window'); diveT = -1; arrived = false; hover = 0; app.style.right = ''; app.classList.remove('dive', 'in'); document.documentElement.classList.remove('locked'); size(); scrollTo(0, goal ? backTo : endY()); last = performance.now(); if (still) frame(); else renderer.setAnimationLoop(loop); }
 enter.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(); });
 addEventListener('message', e => { if (e.source === cityFrame.contentWindow && e.data === 'city:exit') history.back(); });
 addEventListener('popstate', e => { if (e.state?.city) location.reload(); else leave(); });
 addEventListener('message', e => { if (e.source !== cityFrame.contentWindow || e.data !== 'city:ready') return; cityUp = true; if (arrived) { tell('city:arrive'); if (goal) tell('city:go:' + goal); } });
-addEventListener('resize', () => { size(); if (still) draw(); });
+addEventListener('resize', () => { size(); if (arrived) return; if (!still) act(now, 0); draw(); }); // drawn at once: a resized canvas is empty until then
 
 /* ---------- acting ---------- */
 // [shoulder x,y,z, elbow x,y,z] for the screen-left arm and the screen-right arm
@@ -300,7 +309,7 @@ function fitCity(e) {
 const ov = new THREE.Scene(), ovCam = new THREE.PerspectiveCamera(20, 1, .1, 100); ov.environment = scene.environment; ov.environmentIntensity = .6;
 { const a = new THREE.DirectionalLight('#fff7e8', 2.4), b = new THREE.DirectionalLight('#6f86ff', 5); a.position.set(-4, 8, 9); b.position.set(6, 3, -5); ov.add(a, b, new THREE.HemisphereLight('#ffffff', '#cfd6ff', .8)); }
 ovCam.position.z = 5 / Math.tan(10 * Math.PI / 180); // the screen is 10 units high at z = 0
-const peek = group(ov), peekHead = head.clone(true); peek.add(peekHead); peekHead.position.set(0, -1.15, 0);
+const peek = group(ov), peekHead = head.clone(true); peekHead.traverse(o => { if (o.material === lensM) o.material = shinyLens; }); peek.add(peekHead); peekHead.position.set(0, -1.15, 0);
 const slotEl = $('peephole'), saidEl = $('said'); let box = [0, 0, 1, 1];
 
 // Each beat: when he starts talking, and what the slot and his head do meanwhile. All times in seconds from the start of the beat.
@@ -355,7 +364,7 @@ function act(t, dt) {
   const d = diveT >= 0 ? t - diveT : -1, k = 1 - Math.exp(-dt * 7), pt = t - poke, inn = clamp((sp - .55) / .37), hop = inn < 1 ? Math.abs(Math.sin(inn * Math.PI * 3)) * (1 - inn * .45) : 0, jump = Math.max(hop * .8, pt < .75 ? Math.sin(pt / .75 * Math.PI) : 0);
   raw = still0 || d >= 0 ? 1 : lerp(raw, scrolled(), 1 - Math.exp(-dt * 11)); if (raw > .9985) raw = 1; if (raw < .0015) raw = 0;
   pre = clamp(raw / PRE); sp = clamp((raw - PRE) / (1 - PRE)); cityOn(awake && (sp > .3 || d >= 0)); opening(t, dt);
-  app.style.setProperty('--c', smooth(.84, .98, sp).toFixed(3)); app.style.setProperty('--h', (1 - smooth(0, .5, pre)).toFixed(3)); app.classList.toggle('set', sp > .93); cashy.visible = coin.visible = inn > 0;
+  app.style.setProperty('--c', smooth(.84, .98, sp).toFixed(3)); app.style.setProperty('--h', (1 - smooth(0, .5, pre)).toFixed(3)); app.classList.toggle('set', sp > .84); cashy.visible = coin.visible = inn > 0;
   const beat = Math.sin(t * 3), sway = Math.sin(t * 1.5);
   cashy.position.set(-(1 - inn) * (D.w / 2 + 2.6), jump * .95, .7); cashy.rotation.y = .1 + smooth(0, .25, 1 - inn) * 1.05 + (pt < .75 ? smooth(0, .75, pt) * 6.283 : 0) + (d > 0 ? smooth(0, .5, d) * .35 : 0);
   if (d > 0) cashy.position.x -= smooth(.25, 1.1, d) * 1.5;
@@ -383,5 +392,9 @@ const loop = t => { if (!document.hidden) frame(t); };
 function frame(ts = performance.now()) { const dt = Math.min(.05, (ts - last) / 1000); last = ts; now += dt; act(now, dt); draw(); }
 size();
 if (still) { now = .5; for (let i = 0; i < 40; i++) act(.5, .05); draw(); }
-else renderer.setAnimationLoop(loop);
+else {
+  // The first picture of Cashy and the window is slow to make. Do it now, behind the closed shutter, and not when he hops in.
+  const warm = camera.clone(); warm.clearViewOffset(); warm.position.set(0, 3, 24); warm.lookAt(0, 2.4, 0); cashy.visible = coin.visible = true; cashy.position.set(0, 0, .7); coin.position.set(0, 3, 2); scene.updateMatrixWorld(true); renderer.render(scene, warm);
+  renderer.setAnimationLoop(loop);
+}
 

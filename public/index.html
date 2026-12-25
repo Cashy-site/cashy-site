@@ -80,8 +80,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 #app.dive{position:fixed;inset:0;height:auto;z-index:20}
 #app.dive #hero,#app.dive #big{opacity:0;pointer-events:none;transition:opacity .4s}
 #app.dive #shutter,#app.dive #hint{display:none}
-#app.in #city{z-index:6;pointer-events:auto}
-#app.in #stage,#app.in #hero,#app.in #big{visibility:hidden}
+/* arriving changes no layer order: the 3D canvas is see-through by then and stays on top, so nothing can blink */
+#app.in #city{pointer-events:auto}#app.in #stage{pointer-events:none}
+#app.in #hero,#app.in #big{visibility:hidden}
+@media(prefers-reduced-motion:reduce){#app.in #stage{visibility:hidden}} /* no flight: the canvas still shows Cashy */
 
 /* 2. The receipt printer */
 #print{background:var(--blue);color:#fff;padding:clamp(64px,9vw,150px) var(--pad) 0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 5vw;overflow:clip}

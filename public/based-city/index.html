@@ -100,7 +100,10 @@ h1 { margin: 0; font-size: 34px; font-weight: 600; letter-spacing: -0.04em; line
 button:focus-visible, a:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
 
 /* Shown inside the window on the home page: no interface until the visitor arrives */
-.top, .dock, .labels { transition: opacity .5s ease; }
+.top, .dock, .labels { transition: opacity .8s ease .15s; }
+.in-window :is(.top, .dock, .labels) { transition: none; }
+.info { animation: appear .5s ease backwards; }
+@keyframes appear { from { opacity: 0; } }
 .in-window .top, .in-window .dock, .in-window .labels, .in-window .toast, .in-window .card { opacity: 0 !important; pointer-events: none; }
 
 /* Cards */
@@ -167,6 +170,7 @@ body:not(.live) :is(.top, .dock, .labels) { opacity: 0; pointer-events: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .toast, .top, .dock, .labels, #scene { transition: none; }
+  .info { animation: none; }
   .tag3d .dot { animation: none; }
 }
 </style>
