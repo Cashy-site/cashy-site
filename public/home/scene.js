@@ -252,13 +252,13 @@ canvas.addEventListener('pointermove', e => canvas.style.cursor = sp > .9 ? hit(
 const cityBox = $('city'), cityFrame = $('cityframe');
 history.scrollRestoration = 'manual';
 const tell = m => cityFrame.contentWindow?.postMessage(m, '*');
-let goal = '', backTo = 0;
+let goal = '', backTo = 0, pace = 0;
 // Fly into the city. `place` is a building key from the street further down the page.
 function go(place = '') {
-  if (diveT >= 0) return; goal = place; backTo = scrollY; hover = 1;
+  if (diveT >= 0) return; goal = place; backTo = scrollY; hover = 1; pace = PRE / .5;
   const t0 = performance.now(), start = () => {
     if (!still && (Math.abs(scrollY - endY()) > 2 || sp < .985) && performance.now() - t0 < 2400) return requestAnimationFrame(start); // let the opening finish instead of cutting to its end
-    scrollTo(0, endY()); sp = raw = 1; wake(true);
+    pace = 0; scrollTo(0, endY()); sp = raw = 1; wake(true);
     const bar = innerWidth - document.documentElement.clientWidth; document.documentElement.classList.add('locked'); app.style.right = bar + 'px'; // the scrollbar goes, its place stays until the city is in front
     diveT = now; app.classList.add('dive'); const resized = size(); if (still) arrive(); else if (resized) { act(now, 0); draw(); } };
   if (Math.abs(scrollY - endY()) > 2) scrollTo({ top: endY(), behavior: still ? 'auto' : 'smooth' }); start();
@@ -343,7 +343,9 @@ function opening(t, dt) {
   st.here = lerp(st.here, away ? 0 : 1, k); st.lean = lerp(st.lean, b && b.act === 'lean' && s < b.end ? 1 : 0, slow);
   st.side = lerp(st.side, b && b.act === 'leave' && s < 3.9 ? 1 : 0, slow);
   const w = wide ? Math.min(W * .44, H * .82) : W * .8, h = w * .31, y = H * (wide ? .69 : .56); box = [W / 2 - w / 2, y - h / 2, w, h];
-  slotEl.style.cssText = `left:${box[0]}px;top:${box[1]}px;width:${w}px;height:${h}px;opacity:${1 - smooth(.75, 1, pre)}`; slotEl.classList.toggle('open', !st.shut && pre < .42);
+  slotEl.style.cssText = `left:${box[0]}px;top:${box[1]}px;width:${w}px;height:${h}px;opacity:${1 - smooth(.75, 1, pre)}`; slotEl.classList.toggle('open', !st.shut);
+  const cover = st.shut ? 0 : smooth(.34, .6, pre), slat = slotEl.firstElementChild; // scrolling away closes the shutter by hand: a timed slide is too slow for a click from the very top, and the dark hole would cut to blue
+  slat.style.transition = cover ? 'none' : ''; slat.style.transform = cover ? `translateX(${(-101 * (1 - cover)).toFixed(1)}%)` : '';
   const u = 10 / H, size = w * u * (.5 + st.lean * .16), up = st.here - smooth(.14, .4, pre);
   peek.scale.setScalar(size); peek.position.set(Math.sin(t * .7) * .06 * size + st.side * w * u * .75, (H / 2 - y) * u - (1 - up) * h * u * 1.5 * (1 - st.side * .8) + Math.sin(t * 1.9) * .015 * size + (talking ? Math.abs(Math.sin(t * 9)) * .012 * size : 0), -.9 * size);
   // he watches the pointer; without one he glances around by himself
@@ -362,7 +364,8 @@ function poke1() { const say = POKES[Math.min(show.pokes++, POKES.length - 1)]; 
 new ResizeObserver(() => { big.fs = 0; if (still && last) draw(); }).observe(big);
 function act(t, dt) {
   const d = diveT >= 0 ? t - diveT : -1, k = 1 - Math.exp(-dt * 7), pt = t - poke, inn = clamp((sp - .55) / .37), hop = inn < 1 ? Math.abs(Math.sin(inn * Math.PI * 3)) * (1 - inn * .45) : 0, jump = Math.max(hop * .8, pt < .75 ? Math.sin(pt / .75 * Math.PI) : 0);
-  raw = still0 || d >= 0 ? 1 : lerp(raw, scrolled(), 1 - Math.exp(-dt * 11)); if (raw > .9985) raw = 1; if (raw < .0015) raw = 0;
+  const was = raw; raw = still0 || d >= 0 ? 1 : lerp(raw, scrolled(), 1 - Math.exp(-dt * 11)); if (pace) { raw = Math.min(raw, was + dt * pace); if (raw >= PRE) pace += dt * 8; } // a click from the very top: half a second for the peephole to close (faster is a flicker), then gently up to speed
+  if (raw > .9985) raw = 1; if (raw < .0015 && !pace) raw = 0;
   pre = clamp(raw / PRE); sp = clamp((raw - PRE) / (1 - PRE)); cityOn(awake && (sp > .3 || d >= 0)); opening(t, dt);
   app.style.setProperty('--c', smooth(.84, .98, sp).toFixed(3)); app.style.setProperty('--h', (1 - smooth(0, .5, pre)).toFixed(3)); app.classList.toggle('set', sp > .84); cashy.visible = coin.visible = inn > 0;
   const beat = Math.sin(t * 3), sway = Math.sin(t * 1.5);
