@@ -32,10 +32,13 @@ let nextAuto = 7, winkAt = 4, arcadeAcc = 0;
 const clock = new THREE.Clock(); let t = 0;   // our own time: it stands still while nothing is drawn, so nothing jumps afterwards
 const WHITE = new THREE.Color(0xffffff);
 const followTarget = new THREE.Vector3(), delta = new THREE.Vector3();
-// While a visitor flies in from the home page ("city:fly" to "city:arrive") the city keeps its last finished picture. Two full-screen
-// 3D scenes at once are too much for a big sharp screen: the browser then shows the city half drawn, which is a blink.
+// While a visitor flies in from the home page, the home page shows a picture of the city and this page stands still underneath it.
+// cityPicture() draws that picture, stops the city and hands the canvas over, all in one go, so both show exactly the same moment.
 let flying = false;
-if (window.name === 'city-window') addEventListener('message', (e) => { if (e.source === window.parent && /^city:(fly|arrive|window)$/.test(e.data)) flying = e.data === 'city:fly'; });
+if (window.name === 'city-window') {
+  window.cityPicture = () => { flying = true; renderer.render(scene, camera); return renderer.domElement; };
+  addEventListener('message', (e) => { if (e.source === window.parent && /^city:(arrive|window)$/.test(e.data)) flying = false; });
+}
 function tick() {
   if (skipFrame() || flying) { requestAnimationFrame(tick); return; }
   const dt = Math.min(clock.getDelta(), 0.05);
