@@ -32,12 +32,15 @@ let nextAuto = 7, winkAt = 4, arcadeAcc = 0;
 const clock = new THREE.Clock(); let t = 0;   // our own time: it stands still while nothing is drawn, so nothing jumps afterwards
 const WHITE = new THREE.Color(0xffffff);
 const followTarget = new THREE.Vector3(), delta = new THREE.Vector3();
-// While a visitor flies in from the home page ("city:fly" to "city:arrive") the city keeps its last finished picture. Two full-screen
-// 3D scenes at once are too much for a big sharp screen: the browser then shows the city half drawn, which is a blink.
+// While a visitor flies in, the home page shows the city inside its own scene and sets the pace: each call of cityPicture() moves the
+// city one step on, draws it and hands the canvas over, all in one go. "city:free" gives the pace back once the visitor has landed.
 let flying = false;
-if (window.name === 'city-window') addEventListener('message', (e) => { if (e.source === window.parent && /^city:(fly|arrive|window)$/.test(e.data)) flying = e.data === 'city:fly'; });
-function tick() {
-  if (skipFrame() || flying) { requestAnimationFrame(tick); return; }
+if (window.name === 'city-window') {
+  window.cityPicture = () => { flying = true; step(); return renderer.domElement; };
+  addEventListener('message', (e) => { if (e.source === window.parent && /^city:(free|window)$/.test(e.data)) flying = false; });
+}
+function tick() { if (!flying && !skipFrame()) step(); requestAnimationFrame(tick); }
+function step() {
   const dt = Math.min(clock.getDelta(), 0.05);
   t += dt;
   updateTraffic(dt, t);
@@ -84,7 +87,6 @@ function tick() {
   updateLabels();
   renderer.render(scene, camera);
   labelRenderer.render(scene, camera);
-  requestAnimationFrame(tick);
 }
 drawArcade(0.1, 0);
 buildScatter();

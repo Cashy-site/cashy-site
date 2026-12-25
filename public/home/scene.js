@@ -211,7 +211,10 @@ const coin = group(scene); const coinSpin = group(coin);
 // A wide billboard. Its size follows the screen (see size()). The opening is a real hole in the canvas: the live Based City page runs underneath.
 const D = { x: 0, z: -1.7, w: 9, h: 4, y: 1.2, f: .2 };
 const door = group(scene), doorM = mat({ color: '#0000d6', roughness: .55, envMapIntensity: .12, clearcoat: .25, clearcoatRoughness: .4 });
-const holeM = new THREE.ShaderMaterial({ blending: THREE.NoBlending, vertexShader: 'void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'void main(){gl_FragColor=vec4(0.);}', toneMapped: false });
+const holeM = new THREE.ShaderMaterial({ blending: THREE.NoBlending, vertexShader: 'void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', toneMapped: false,
+  // on: 0 = a hole, 1 = a photo of the city (see takePhoto), placed on the screen at box (left, top, width, height) in canvas pixels
+  uniforms: { on: { value: 0 }, map: { value: null }, box: { value: new THREE.Vector4(0, 0, 1, 1) }, high: { value: 1 } },
+  fragmentShader: 'uniform float on,high;uniform vec4 box;uniform sampler2D map;void main(){vec2 p=(vec2(gl_FragCoord.x,high-gl_FragCoord.y)-box.xy)/box.zw,a=abs(p-.5);gl_FragColor=on<.5?vec4(0.):max(a.x,a.y)>.5?vec4(.0549,.1059,.3137,1.):vec4(texture2D(map,vec2(p.x,1.-p.y)).rgb,1.);}' });
 let win;
 function buildDoor() {
   door.children.slice().forEach(c => { c.geometry.dispose(); door.remove(c); }); door.position.set(D.x, 0, D.z);
@@ -253,6 +256,24 @@ const cityBox = $('city'), cityFrame = $('cityframe');
 history.scrollRestoration = 'manual';
 const tell = m => cityFrame.contentWindow?.postMessage(m, '*');
 let goal = '', backTo = 0, pace = 0;
+// In flight the window in Cashy's own scene shows the city. The live city is a whole web page: browsers cannot zoom and cut that out at full
+// screen without dropping it for a few frames, which is a blink. So as soon as the name has faded, a live picture of the city takes over (it
+// looks exactly the same) and the page itself is put in its final place underneath, where nothing moves it until the landing.
+const PU = holeM.uniforms; let shot = null, shots = 0, lag = 0, half = matchMedia('(pointer: coarse)').matches;
+function takePhoto() {
+  const pic = cityFrame.contentWindow?.cityPicture?.(); if (!pic) return; // the city is not there yet: fly to the page itself
+  if (shot && (shot.w !== pic.width || shot.h !== pic.height)) { shot.dispose(); shot = null; }
+  if (!shot) { shot = new THREE.CanvasTexture(pic); shot.w = pic.width; shot.h = pic.height; shot.generateMipmaps = false; shot.minFilter = THREE.LinearFilter; PU.map.value = shot; }
+  shot.needsUpdate = true; renderer.initTexture(shot); // copied at once: the city canvas is only readable right after it was drawn
+}
+function livePhoto(dt) { // every frame, or every second one during the flight where that is too much work
+  lag = lerp(lag, Math.min(dt, .034), .12); if (lag > .0205) half = true; if (shot && ++shots % (half && !arrived ? 2 : 1) === 0) takePhoto();
+}
+function showPhoto(x, y, k) {
+  if (!PU.on.value) { PU.on.value = 1; renderer.setClearColor('#ffffff', 1); cityBox.style.clipPath = cityFrame.style.transform = 'none'; } // from here on nothing shines through the canvas
+  const rx = canvas.width / W, ry = canvas.height / H; PU.high.value = canvas.height; PU.box.value.set(x * rx, y * ry, innerWidth * k * rx, innerHeight * k * ry);
+}
+function dropPhoto() { PU.on.value = 0; PU.map.value = null; renderer.setClearColor(0, 0); shot?.dispose(); shot = null; }
 // Fly into the city. `place` is a building key from the street further down the page.
 function go(place = '') {
   if (diveT >= 0) return; goal = place; backTo = scrollY; hover = 1; pace = PRE / .5;
@@ -260,7 +281,7 @@ function go(place = '') {
     if (!still && (Math.abs(scrollY - endY()) > 2 || sp < .985) && performance.now() - t0 < 2400) return requestAnimationFrame(start); // let the opening finish instead of cutting to its end
     pace = 0; scrollTo(0, endY()); sp = raw = 1; wake(true);
     const bar = innerWidth - document.documentElement.clientWidth; document.documentElement.classList.add('locked'); app.style.right = bar + 'px'; // the scrollbar goes, its place stays until the city is in front
-    diveT = now; app.classList.add('dive'); tell('city:fly'); const resized = size(); if (still) arrive(); else if (resized) { act(now, 0); draw(); } };
+    diveT = now; app.classList.add('dive'); if (!still) { lag = 0; takePhoto(); } const resized = size(); if (still) arrive(); else if (resized) { act(now, 0); draw(); } };
   if (Math.abs(scrollY - endY()) > 2) scrollTo({ top: endY(), behavior: still ? 'auto' : 'smooth' }); start();
 }
 document.querySelectorAll('[data-place]').forEach(b => b.addEventListener('click', () => go(b.dataset.place)));
@@ -270,11 +291,12 @@ function cityOn(on) { if (on !== cityUp) { cityUp = on; tell(on ? 'city:wake' : 
 function wake(on) { if (on === awake || arrived || still) return; awake = on; if (!on) cityOn(false); last = performance.now(); renderer.setAnimationLoop(on ? loop : null); }
 new IntersectionObserver(([e]) => { if (diveT < 0) wake(e.isIntersecting); }).observe(openEl);
 function arrive() { // no menu, no second click: the city is already running, so just hand over the screen
-  arrived = true; renderer.setAnimationLoop(null); app.classList.add('in'); app.style.right = '';
-  cityBox.style.clipPath = 'polygon(0 0,100% 0,100% 100%,0 100%)'; cityFrame.style.transform = 'translate(0px,0px) scale(1)'; // same kind of layer as in flight, so the browser has nothing to rebuild
+  arrived = true; if (!shot) renderer.setAnimationLoop(null); app.classList.add('in'); app.style.right = '';
+  cityBox.style.clipPath = cityFrame.style.transform = 'none';
   tell('city:arrive'); if (goal) tell('city:go:' + goal); cityFrame.focus({ preventScroll: true });
   history.pushState({ city: 1 }, '', '/based-city/'); }
-function leave() { if (diveT < 0) return; tell('city:window'); diveT = -1; arrived = false; hover = 0; app.style.right = ''; app.classList.remove('dive', 'in'); document.documentElement.classList.remove('locked'); size(); scrollTo(0, goal ? backTo : endY()); last = performance.now(); if (still) frame(); else renderer.setAnimationLoop(loop); }
+function land() { renderer.setAnimationLoop(null); dropPhoto(); tell('city:free'); } // the picture has faded: the city page carries on by itself
+function leave() { if (diveT < 0) return; tell('city:window'); dropPhoto(); diveT = -1; arrived = false; hover = 0; app.style.right = ''; app.classList.remove('dive', 'in'); document.documentElement.classList.remove('locked'); size(); scrollTo(0, goal ? backTo : endY()); last = performance.now(); if (still) frame(); else renderer.setAnimationLoop(loop); }
 enter.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(); });
 addEventListener('message', e => { if (e.source === cityFrame.contentWindow && e.data === 'city:exit') history.back(); });
 addEventListener('popstate', e => { if (e.state?.city) location.reload(); else leave(); });
@@ -293,10 +315,11 @@ const cp = V(0, 0, 0), big = $('big');
 function fitCity(e) {
   const P = [[-1, 1], [1, 1], [1, 0], [-1, 0]].map(([x, y]) => { cp.set(D.x + x * D.w / 2, D.y + y * D.h, D.z - .2).project(camera); return [(cp.x + 1) / 2 * W, (1 - cp.y) / 2 * H]; });
   const xs = P.map(p => p[0]), ys = P.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), vw = innerWidth, vh = innerHeight, w = x1 - x0, h = y1 - y0;
-  const poly = `polygon(${P.map(p => p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px').join(',')})`; cityBox.style.clipPath = poly;
+  const poly = `polygon(${P.map(p => p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px').join(',')})`;
   const dv = diveT >= 0 ? e : 0; // in the billboard the city is zoomed a little and sits low, so the name has the sky to itself
   const k0 = Math.max(w / vw, h / vh) * (wide ? 1.16 : 1.4), k = lerp(k0, 1, dv), cx = lerp((x0 + x1) / 2 - look.x * 14 - w * (wide ? .065 : 0), vw / 2, dv), cy = lerp(y0 + h * (wide ? .5 : .52) + k * vh * (wide ? .13 : .1), vh / 2, dv);
-  cityFrame.style.transform = `translate(${(cx - vw * k / 2).toFixed(1)}px,${(cy - vh * k / 2).toFixed(1)}px) scale(${k.toFixed(4)})`;
+  if (shot && now - diveT > .45) return showPhoto(cx - vw * k / 2, cy - vh * k / 2, k);
+  cityBox.style.clipPath = poly; cityFrame.style.transform = `translate(${(cx - vw * k / 2).toFixed(1)}px,${(cy - vh * k / 2).toFixed(1)}px) scale(${k.toFixed(4)})`;
   if (diveT >= 0) return;
   const up = io(clamp((sp - .44) / .32)), sx = Math.max(x0 - 2, -40), sy = Math.max(y0 - 2, -40), sr = Math.min(x1 + 2, W + 40); // never larger than the screen needs
   shutter.style.cssText = `left:${sx}px;top:${sy}px;width:${sr - sx}px;height:${Math.min(y1 + 2, H + 60) - sy}px;transform:translateY(${(-up * 101).toFixed(2)}%);--s:${clamp(1 - e * 1.2).toFixed(3)}`;
@@ -388,7 +411,8 @@ function act(t, dt) {
   camera.position.set(lerp(aim.x + look.x * .9, D.x, Math.min(1, e * 1.5)), lerp(2.6 - look.y * .5, cy, e), lerp(dist, D.z + .9, e)); aim.lerp(V(D.x, cy, D.z), Math.min(1, e * 1.4)); camera.lookAt(aim); camera.fov = lerp(27, d >= 0 ? 62 : 90, e * e);
   camera.setViewOffset(W, H, 0, (H - U) / 2 * (1 - Math.min(1, e * 1.5)), W, H); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   if (!arrived) fitCity(e);
-  if (d > 1.9 && !arrived) arrive();
+  if (d >= 0) livePhoto(dt);
+  if (d > 1.9 && !arrived) arrive(); else if (arrived && shot && d > 2.45) land();
 }
 function draw() { renderer.render(scene, camera); if (peek.visible) drawOpening(); if (!draw.ok) { draw.ok = 1; app.classList.add('ready'); document.documentElement.classList.remove('flat'); } }
 const loop = t => { if (!document.hidden) frame(t); };
