@@ -260,7 +260,7 @@ function go(place = '') {
     if (!still && (Math.abs(scrollY - endY()) > 2 || sp < .985) && performance.now() - t0 < 2400) return requestAnimationFrame(start); // let the opening finish instead of cutting to its end
     pace = 0; scrollTo(0, endY()); sp = raw = 1; wake(true);
     const bar = innerWidth - document.documentElement.clientWidth; document.documentElement.classList.add('locked'); app.style.right = bar + 'px'; // the scrollbar goes, its place stays until the city is in front
-    diveT = now; app.classList.add('dive'); const resized = size(); if (still) arrive(); else if (resized) { act(now, 0); draw(); } };
+    diveT = now; app.classList.add('dive'); tell('city:fly'); const resized = size(); if (still) arrive(); else if (resized) { act(now, 0); draw(); } };
   if (Math.abs(scrollY - endY()) > 2) scrollTo({ top: endY(), behavior: still ? 'auto' : 'smooth' }); start();
 }
 document.querySelectorAll('[data-place]').forEach(b => b.addEventListener('click', () => go(b.dataset.place)));
