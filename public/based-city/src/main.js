@@ -29,13 +29,17 @@ import { windowed, skipFrame } from './window.js';
 
 // ---------- Loop ----------
 let nextAuto = 7, winkAt = 4, arcadeAcc = 0;
-const clock = new THREE.Clock();
+const clock = new THREE.Clock(); let t = 0;   // our own time: it stands still while nothing is drawn, so nothing jumps afterwards
 const WHITE = new THREE.Color(0xffffff);
 const followTarget = new THREE.Vector3(), delta = new THREE.Vector3();
+// While a visitor flies in from the home page ("city:fly" to "city:arrive") the city keeps its last finished picture. Two full-screen
+// 3D scenes at once are too much for a big sharp screen: the browser then shows the city half drawn, which is a blink.
+let flying = false;
+if (window.name === 'city-window') addEventListener('message', (e) => { if (e.source === window.parent && /^city:(fly|arrive|window)$/.test(e.data)) flying = e.data === 'city:fly'; });
 function tick() {
-  if (skipFrame()) { requestAnimationFrame(tick); return; }
+  if (skipFrame() || flying) { requestAnimationFrame(tick); return; }
   const dt = Math.min(clock.getDelta(), 0.05);
-  const t = clock.elapsedTime;
+  t += dt;
   updateTraffic(dt, t);
   updateCashy(dt, t);
   updateStocks(dt, t);
